@@ -1,0 +1,449 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Proposta 01 - Neon Impacto | Izaias Bessa</title>
+  <meta name="robots" content="noindex, nofollow" />
+  <link rel="icon" type="image/svg+xml" href="assets/favicon.svg" />
+  <link rel="stylesheet" href="assets/css/fonts-inter.css" />
+  <style>
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+    :root {
+      --bg: #05040b;
+      --panel: rgba(14, 15, 31, .72);
+      --panel-strong: rgba(19, 22, 43, .92);
+      --line: rgba(255, 255, 255, .11);
+      --ink: #f8f7ff;
+      --muted: #aaa7c6;
+      --violet: #8b5cf6;
+      --cyan: #22d3ee;
+      --green: #34d399;
+      --pink: #f472b6;
+      --orange: #fb923c;
+      --shadow: 0 24px 80px rgba(6, 7, 20, .48);
+    }
+    html { scroll-behavior: smooth; }
+    body {
+      min-height: 100vh;
+      background:
+        radial-gradient(circle at 18% 12%, rgba(139, 92, 246, .34), transparent 30%),
+        radial-gradient(circle at 82% 18%, rgba(34, 211, 238, .22), transparent 28%),
+        radial-gradient(circle at 60% 86%, rgba(244, 114, 182, .14), transparent 32%),
+        var(--bg);
+      color: var(--ink);
+      font-family: Inter, system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+      line-height: 1.55;
+      overflow-x: hidden;
+    }
+    body::before {
+      content: "";
+      position: fixed;
+      inset: 0;
+      z-index: -3;
+      background-image:
+        linear-gradient(rgba(255,255,255,.045) 1px, transparent 1px),
+        linear-gradient(90deg, rgba(255,255,255,.045) 1px, transparent 1px);
+      background-size: 52px 52px;
+      mask-image: linear-gradient(to bottom, black, transparent 78%);
+      animation: gridMove 18s linear infinite;
+    }
+    body::after {
+      content: "";
+      position: fixed;
+      inset: 0;
+      z-index: -2;
+      background: repeating-linear-gradient(0deg, rgba(255,255,255,.03), rgba(255,255,255,.03) 1px, transparent 1px, transparent 7px);
+      opacity: .25;
+      pointer-events: none;
+    }
+    a { color: inherit; }
+    .container { width: min(1180px, calc(100% - 40px)); margin: 0 auto; }
+    .nav {
+      position: fixed;
+      top: 18px;
+      left: 50%;
+      transform: translateX(-50%);
+      z-index: 20;
+      width: min(1180px, calc(100% - 32px));
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding: 12px 14px 12px 20px;
+      border: 1px solid var(--line);
+      border-radius: 999px;
+      background: rgba(5, 4, 11, .64);
+      backdrop-filter: blur(22px);
+      box-shadow: 0 16px 60px rgba(0,0,0,.24);
+    }
+    .brand { text-decoration: none; font-weight: 850; letter-spacing: -.04em; }
+    .brand span { color: var(--cyan); }
+    .nav-links { display: flex; align-items: center; gap: 22px; list-style: none; color: var(--muted); font-size: .9rem; font-weight: 650; }
+    .nav-links a { text-decoration: none; transition: color .2s ease; }
+    .nav-links a:hover { color: var(--ink); }
+    .nav-cta {
+      padding: 10px 18px;
+      border-radius: 999px;
+      background: linear-gradient(135deg, var(--violet), var(--cyan));
+      color: #fff !important;
+      box-shadow: 0 0 32px rgba(34,211,238,.22);
+    }
+    .hero {
+      min-height: 100vh;
+      display: grid;
+      align-items: center;
+      padding: 120px 0 70px;
+      position: relative;
+    }
+    .orb {
+      position: absolute;
+      border-radius: 999px;
+      filter: blur(3px);
+      opacity: .75;
+      pointer-events: none;
+    }
+    .orb.one { width: 170px; height: 170px; right: 9%; top: 22%; background: radial-gradient(circle, rgba(34,211,238,.5), transparent 68%); animation: float 8s ease-in-out infinite; }
+    .orb.two { width: 110px; height: 110px; left: 9%; bottom: 14%; background: radial-gradient(circle, rgba(244,114,182,.48), transparent 70%); animation: float 10s ease-in-out infinite reverse; }
+    .hero-grid { display: grid; grid-template-columns: minmax(0, 1.06fr) minmax(340px, .74fr); gap: 48px; align-items: center; }
+    .eyebrow {
+      display: inline-flex;
+      align-items: center;
+      gap: 10px;
+      padding: 8px 12px;
+      border: 1px solid rgba(34,211,238,.28);
+      border-radius: 999px;
+      background: rgba(34,211,238,.08);
+      color: #c7f9ff;
+      font-size: .8rem;
+      font-weight: 800;
+      text-transform: uppercase;
+      letter-spacing: .1em;
+    }
+    .pulse { width: 8px; height: 8px; border-radius: 99px; background: var(--green); box-shadow: 0 0 0 0 rgba(52,211,153,.7); animation: pulse 1.7s infinite; }
+    h1 {
+      max-width: 820px;
+      margin-top: 24px;
+      font-size: clamp(3.25rem, 8vw, 7.4rem);
+      line-height: .88;
+      letter-spacing: -.08em;
+      font-weight: 900;
+    }
+    h1 .stroke {
+      color: transparent;
+      -webkit-text-stroke: 1px rgba(255,255,255,.55);
+      text-shadow: 0 0 28px rgba(139,92,246,.2);
+    }
+    h1 .grad {
+      display: inline-block;
+      background: linear-gradient(110deg, #fff, var(--cyan), var(--pink));
+      -webkit-background-clip: text;
+      background-clip: text;
+      color: transparent;
+      animation: shimmer 5s ease-in-out infinite;
+    }
+    .hero-text {
+      max-width: 650px;
+      margin: 28px 0 30px;
+      color: var(--muted);
+      font-size: clamp(1.05rem, 2vw, 1.25rem);
+    }
+    .actions { display: flex; flex-wrap: wrap; gap: 14px; align-items: center; }
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      min-height: 52px;
+      padding: 0 22px;
+      border-radius: 16px;
+      text-decoration: none;
+      font-weight: 850;
+      transition: transform .2s ease, box-shadow .2s ease, border-color .2s ease;
+    }
+    .btn:hover { transform: translateY(-3px); }
+    .btn-primary { background: linear-gradient(135deg, var(--violet), var(--cyan)); color: #fff; box-shadow: 0 18px 44px rgba(139,92,246,.28); }
+    .btn-ghost { border: 1px solid var(--line); background: rgba(255,255,255,.05); color: var(--ink); }
+    .signal-row { display: flex; flex-wrap: wrap; gap: 10px; margin-top: 34px; }
+    .signal {
+      padding: 10px 13px;
+      border: 1px solid var(--line);
+      border-radius: 999px;
+      background: rgba(255,255,255,.05);
+      color: var(--muted);
+      font-size: .86rem;
+      font-weight: 700;
+    }
+    .console {
+      position: relative;
+      border: 1px solid rgba(255,255,255,.15);
+      border-radius: 30px;
+      padding: 18px;
+      background: linear-gradient(180deg, rgba(255,255,255,.12), rgba(255,255,255,.04));
+      box-shadow: var(--shadow), inset 0 1px 0 rgba(255,255,255,.16);
+      overflow: hidden;
+      transform-style: preserve-3d;
+    }
+    .console::before {
+      content: "";
+      position: absolute;
+      inset: -2px;
+      z-index: -1;
+      background: conic-gradient(from 180deg, transparent, var(--cyan), var(--violet), var(--pink), transparent);
+      opacity: .45;
+      animation: spin 10s linear infinite;
+    }
+    .console-top { display: flex; gap: 8px; padding: 6px 8px 16px; }
+    .dot { width: 10px; height: 10px; border-radius: 50%; background: var(--pink); }
+    .dot:nth-child(2) { background: var(--orange); }
+    .dot:nth-child(3) { background: var(--green); }
+    .screen {
+      border: 1px solid var(--line);
+      border-radius: 22px;
+      padding: 22px;
+      background: rgba(5, 4, 11, .82);
+      min-height: 460px;
+    }
+    .code-line { display: flex; gap: 12px; color: #e8e4ff; font-family: ui-monospace, SFMono-Regular, Menlo, monospace; font-size: .9rem; margin-bottom: 10px; }
+    .line-no { color: rgba(255,255,255,.25); }
+    .token { color: var(--cyan); }
+    .token2 { color: var(--pink); }
+    .mission-card {
+      margin-top: 26px;
+      padding: 20px;
+      border-radius: 22px;
+      border: 1px solid rgba(34,211,238,.18);
+      background: radial-gradient(circle at top right, rgba(34,211,238,.18), transparent 38%), rgba(255,255,255,.05);
+    }
+    .mission-label { color: var(--green); font-size: .78rem; font-weight: 900; letter-spacing: .12em; text-transform: uppercase; }
+    .mission-card h2 { margin: 8px 0 10px; font-size: 1.55rem; line-height: 1.12; letter-spacing: -.04em; }
+    .meter { margin-top: 18px; height: 10px; border-radius: 99px; background: rgba(255,255,255,.08); overflow: hidden; }
+    .meter span { display: block; width: 86%; height: 100%; background: linear-gradient(90deg, var(--green), var(--cyan), var(--violet)); animation: meter 2.8s ease-in-out infinite; }
+    section { padding: 82px 0; }
+    .section-head { display: flex; justify-content: space-between; gap: 30px; align-items: end; margin-bottom: 30px; }
+    .kicker { color: var(--cyan); font-weight: 900; text-transform: uppercase; letter-spacing: .14em; font-size: .78rem; }
+    .section-title { margin-top: 10px; max-width: 760px; font-size: clamp(2.1rem, 4vw, 4rem); line-height: .98; letter-spacing: -.06em; }
+    .section-copy { max-width: 390px; color: var(--muted); }
+    .cards { display: grid; grid-template-columns: repeat(3, 1fr); gap: 18px; }
+    .card {
+      min-height: 300px;
+      padding: 24px;
+      border: 1px solid var(--line);
+      border-radius: 28px;
+      background: linear-gradient(180deg, rgba(255,255,255,.1), rgba(255,255,255,.035));
+      box-shadow: 0 14px 60px rgba(0,0,0,.25);
+      position: relative;
+      overflow: hidden;
+      transition: transform .25s ease, border-color .25s ease;
+    }
+    .card:hover { transform: translateY(-8px); border-color: rgba(34,211,238,.34); }
+    .card::after {
+      content: "";
+      position: absolute;
+      inset: auto -30% -45% -30%;
+      height: 160px;
+      background: radial-gradient(circle, rgba(139,92,246,.28), transparent 62%);
+      transition: transform .3s ease;
+    }
+    .card:hover::after { transform: translateY(-20px); }
+    .card-number { color: rgba(255,255,255,.2); font-size: 3.8rem; line-height: 1; font-weight: 900; letter-spacing: -.08em; }
+    .card h3 { margin: 28px 0 12px; font-size: 1.35rem; letter-spacing: -.03em; }
+    .card p { color: var(--muted); position: relative; z-index: 1; }
+    .proof {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 18px;
+      align-items: stretch;
+    }
+    .proof-big {
+      padding: 34px;
+      border-radius: 32px;
+      border: 1px solid rgba(255,255,255,.14);
+      background: linear-gradient(135deg, rgba(139,92,246,.2), rgba(34,211,238,.08));
+      min-height: 380px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+    }
+    .proof-big strong { font-size: clamp(4rem, 10vw, 8rem); line-height: .85; letter-spacing: -.08em; }
+    .proof-grid { display: grid; gap: 18px; }
+    .mini {
+      padding: 24px;
+      border: 1px solid var(--line);
+      border-radius: 26px;
+      background: var(--panel);
+    }
+    .mini b { display: block; font-size: 2.1rem; letter-spacing: -.06em; margin-bottom: 8px; }
+    .cta-band {
+      margin: 90px 0 20px;
+      padding: clamp(28px, 6vw, 58px);
+      border-radius: 36px;
+      border: 1px solid rgba(34,211,238,.22);
+      background:
+        radial-gradient(circle at 15% 25%, rgba(244,114,182,.26), transparent 30%),
+        radial-gradient(circle at 90% 0%, rgba(34,211,238,.24), transparent 30%),
+        rgba(255,255,255,.06);
+      text-align: center;
+      overflow: hidden;
+      position: relative;
+    }
+    .cta-band h2 { font-size: clamp(2.4rem, 7vw, 5.5rem); line-height: .9; letter-spacing: -.07em; margin-bottom: 18px; }
+    .cta-band p { color: var(--muted); max-width: 620px; margin: 0 auto 28px; }
+    .reveal { opacity: 0; transform: translateY(26px); transition: opacity .65s ease, transform .65s ease; }
+    .reveal.visible { opacity: 1; transform: translateY(0); }
+    @keyframes gridMove { to { background-position: 52px 52px; } }
+    @keyframes float { 50% { transform: translate3d(18px, -24px, 0) scale(1.08); } }
+    @keyframes pulse { 70% { box-shadow: 0 0 0 14px rgba(52,211,153,0); } 100% { box-shadow: 0 0 0 0 rgba(52,211,153,0); } }
+    @keyframes shimmer { 50% { filter: hue-rotate(35deg) brightness(1.15); } }
+    @keyframes spin { to { transform: rotate(1turn); } }
+    @keyframes meter { 0%, 100% { width: 70%; } 50% { width: 92%; } }
+    @media (max-width: 900px) {
+      .nav-links { display: none; }
+      .hero-grid, .proof { grid-template-columns: 1fr; }
+      .cards { grid-template-columns: 1fr; }
+      .section-head { display: block; }
+      .section-copy { margin-top: 14px; }
+      .screen { min-height: auto; }
+    }
+    @media (prefers-reduced-motion: reduce) {
+      *, *::before, *::after { animation: none !important; transition: none !important; scroll-behavior: auto !important; }
+      .reveal { opacity: 1; transform: none; }
+    }
+  </style>
+</head>
+<body>
+  <nav class="nav">
+    <a class="brand" href="index.html">Izaias<span>.</span>dev</a>
+    <ul class="nav-links">
+      <li><a href="#metodo">Metodo</a></li>
+      <li><a href="#provas">Provas</a></li>
+      <li><a href="#contato" class="nav-cta">Iniciar projeto</a></li>
+    </ul>
+  </nav>
+
+  <main>
+    <section class="hero">
+      <div class="orb one"></div>
+      <div class="orb two"></div>
+      <div class="container hero-grid">
+        <div>
+          <div class="eyebrow"><span class="pulse"></span> Disponivel para novos projetos</div>
+          <h1>
+            Sites que<br>
+            <span class="grad">parecem produto</span><br>
+            <span class="stroke">e vendem.</span>
+          </h1>
+          <p class="hero-text">
+            Uma direcao visual mais cinematografica para posicionar voce como desenvolvedor fullstack
+            premium: energia, movimento, prova tecnica e CTA forte antes da primeira dobra.
+          </p>
+          <div class="actions">
+            <a class="btn btn-primary" href="https://wa.me/5511998110569" target="_blank" rel="noopener">Quero esse impacto</a>
+            <a class="btn btn-ghost" href="#metodo">Ver a ideia</a>
+          </div>
+          <div class="signal-row">
+            <span class="signal">Landing pages</span>
+            <span class="signal">Sistemas web</span>
+            <span class="signal">Automacoes</span>
+            <span class="signal">SEO tecnico</span>
+          </div>
+        </div>
+
+        <aside class="console" aria-label="Painel visual da proposta">
+          <div class="console-top"><span class="dot"></span><span class="dot"></span><span class="dot"></span></div>
+          <div class="screen">
+            <p class="code-line"><span class="line-no">01</span><span><span class="token">const</span> projeto = "presenca digital";</span></p>
+            <p class="code-line"><span class="line-no">02</span><span><span class="token">if</span> (negocio.precisaVender) {</span></p>
+            <p class="code-line"><span class="line-no">03</span><span>&nbsp;&nbsp;criar(<span class="token2">"site rapido + bonito + conversivo"</span>);</span></p>
+            <p class="code-line"><span class="line-no">04</span><span>}</span></p>
+            <div class="mission-card">
+              <span class="mission-label">Resultado esperado</span>
+              <h2>Primeira dobra com sensacao de autoridade tecnica imediata.</h2>
+              <p>Cards flutuantes, brilho controlado, microinteracoes e narrativa direta para gerar curiosidade.</p>
+              <div class="meter"><span></span></div>
+            </div>
+          </div>
+        </aside>
+      </div>
+    </section>
+
+    <section id="metodo">
+      <div class="container">
+        <div class="section-head reveal">
+          <div>
+            <p class="kicker">Direcao 01</p>
+            <h2 class="section-title">Visual de impacto para parecer moderno antes mesmo do usuario ler tudo.</h2>
+          </div>
+          <p class="section-copy">Boa para destacar tecnologia, sistemas sob medida, automacoes e clientes que querem alguem tecnico de verdade.</p>
+        </div>
+        <div class="cards">
+          <article class="card reveal">
+            <div class="card-number">01</div>
+            <h3>Hero agressivo</h3>
+            <p>Tipografia gigante, contraste forte e animacao de fundo para prender atencao em segundos.</p>
+          </article>
+          <article class="card reveal">
+            <div class="card-number">02</div>
+            <h3>Prova tecnica visual</h3>
+            <p>Painel de codigo, status e metricas deixam claro que o trabalho vai alem de template pronto.</p>
+          </article>
+          <article class="card reveal">
+            <div class="card-number">03</div>
+            <h3>Cards com movimento</h3>
+            <p>Hover, brilho, profundidade e reveal no scroll criam uma sensacao mais viva sem depender de biblioteca.</p>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <section id="provas">
+      <div class="container proof">
+        <div class="proof-big reveal">
+          <div>
+            <p class="kicker">Promessa visual</p>
+            <h2 class="section-title">Do generico para memoravel.</h2>
+          </div>
+          <strong>3s</strong>
+          <p class="section-copy">A pagina precisa comunicar nivel, foco e confianca logo no primeiro contato.</p>
+        </div>
+        <div class="proof-grid">
+          <div class="mini reveal"><b>100</b><p>Espaco para mostrar performance, SEO e entregas auditaveis.</p></div>
+          <div class="mini reveal"><b>6+</b><p>Projetos apresentados como cases com contexto, desafio e resultado.</p></div>
+          <div class="mini reveal"><b>24h</b><p>CTA direto para conversa rapida, sem formulario pesado no primeiro impacto.</p></div>
+        </div>
+      </div>
+    </section>
+
+    <section id="contato">
+      <div class="container">
+        <div class="cta-band reveal">
+          <p class="kicker">CTA final</p>
+          <h2>Seu portfolio pode abrir como uma demo de produto.</h2>
+          <p>Esta proposta troca a sensacao de site institucional por uma experiencia mais tecnica, dinamica e memoravel.</p>
+          <a class="btn btn-primary" href="https://wa.me/5511998110569" target="_blank" rel="noopener">Falar sobre esta direcao</a>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <script>
+    const observer = new IntersectionObserver((entries) => {
+      entries.forEach((entry) => {
+        if (entry.isIntersecting) entry.target.classList.add('visible');
+      });
+    }, { threshold: 0.14 });
+    document.querySelectorAll('.reveal').forEach((el) => observer.observe(el));
+
+    const consoleCard = document.querySelector('.console');
+    if (consoleCard && matchMedia('(hover: hover) and (pointer: fine)').matches) {
+      consoleCard.addEventListener('mousemove', (event) => {
+        const rect = consoleCard.getBoundingClientRect();
+        const x = (event.clientX - rect.left) / rect.width - .5;
+        const y = (event.clientY - rect.top) / rect.height - .5;
+        consoleCard.style.transform = `rotateY(${x * 8}deg) rotateX(${-y * 8}deg)`;
+      });
+      consoleCard.addEventListener('mouseleave', () => {
+        consoleCard.style.transform = '';
+      });
+    }
+  </script>
+</body>
+</html>

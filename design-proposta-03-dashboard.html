@@ -1,0 +1,509 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Proposta 03 - Dashboard Produto | Izaias Bessa</title>
+  <meta name="robots" content="noindex, nofollow" />
+  <link rel="icon" type="image/svg+xml" href="assets/favicon.svg" />
+  <link rel="stylesheet" href="assets/css/fonts-inter.css" />
+  <style>
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+    :root {
+      --bg: #eef3ff;
+      --surface: #ffffff;
+      --surface-2: #f8faff;
+      --ink: #111827;
+      --muted: #657083;
+      --line: rgba(17, 24, 39, .1);
+      --blue: #2563eb;
+      --blue-2: #60a5fa;
+      --purple: #7c3aed;
+      --green: #10b981;
+      --orange: #f97316;
+      --dark: #0f172a;
+      --shadow: 0 24px 70px rgba(37, 99, 235, .16);
+      --radius: 26px;
+    }
+    html { scroll-behavior: smooth; }
+    body {
+      min-height: 100vh;
+      background:
+        radial-gradient(circle at 10% 6%, rgba(37,99,235,.18), transparent 24%),
+        radial-gradient(circle at 90% 0%, rgba(124,58,237,.14), transparent 24%),
+        var(--bg);
+      color: var(--ink);
+      font-family: Inter, system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+      line-height: 1.55;
+      overflow-x: hidden;
+    }
+    a { color: inherit; }
+    .container { width: min(1200px, calc(100% - 40px)); margin: 0 auto; }
+    .app-shell {
+      width: min(1400px, calc(100% - 22px));
+      margin: 12px auto;
+      border: 1px solid rgba(255,255,255,.7);
+      border-radius: 34px;
+      background: rgba(255,255,255,.56);
+      box-shadow: 0 24px 90px rgba(15,23,42,.1);
+      overflow: hidden;
+    }
+    .nav {
+      min-height: 72px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 20px;
+      padding: 14px 22px;
+      border-bottom: 1px solid rgba(17,24,39,.08);
+      backdrop-filter: blur(20px);
+    }
+    .brand { display: inline-flex; align-items: center; gap: 12px; text-decoration: none; font-weight: 900; letter-spacing: -.04em; }
+    .brand-icon {
+      width: 42px;
+      height: 42px;
+      display: grid;
+      place-items: center;
+      border-radius: 14px;
+      background: linear-gradient(135deg, var(--blue), var(--purple));
+      color: #fff;
+      box-shadow: 0 12px 30px rgba(37,99,235,.3);
+    }
+    .nav-pills { display: flex; gap: 8px; align-items: center; list-style: none; }
+    .nav-pills a {
+      display: inline-flex;
+      padding: 9px 14px;
+      border-radius: 999px;
+      text-decoration: none;
+      color: var(--muted);
+      font-size: .9rem;
+      font-weight: 800;
+      transition: background .2s ease, color .2s ease;
+    }
+    .nav-pills a:hover, .nav-pills a.active { background: #fff; color: var(--ink); box-shadow: 0 8px 26px rgba(15,23,42,.08); }
+    .nav-cta {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      min-height: 42px;
+      padding: 0 18px;
+      border-radius: 999px;
+      background: var(--dark);
+      color: #fff;
+      text-decoration: none;
+      font-weight: 900;
+    }
+    .hero { padding: 54px 0 76px; }
+    .hero-grid { display: grid; grid-template-columns: minmax(0, .94fr) minmax(420px, .86fr); gap: 34px; align-items: center; }
+    .badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 9px;
+      padding: 8px 12px;
+      border: 1px solid rgba(37,99,235,.15);
+      border-radius: 999px;
+      background: rgba(255,255,255,.78);
+      color: var(--blue);
+      font-size: .78rem;
+      font-weight: 900;
+      text-transform: uppercase;
+      letter-spacing: .12em;
+      box-shadow: 0 12px 32px rgba(37,99,235,.08);
+    }
+    .badge-dot { width: 8px; height: 8px; border-radius: 99px; background: var(--green); box-shadow: 0 0 0 5px rgba(16,185,129,.13); }
+    h1 {
+      margin: 22px 0 18px;
+      font-size: clamp(3.15rem, 7vw, 6.8rem);
+      line-height: .91;
+      letter-spacing: -.08em;
+      font-weight: 950;
+    }
+    h1 span {
+      background: linear-gradient(120deg, var(--blue), var(--purple));
+      -webkit-background-clip: text;
+      background-clip: text;
+      color: transparent;
+    }
+    .lead { max-width: 650px; color: var(--muted); font-size: clamp(1.05rem, 2vw, 1.24rem); }
+    .hero-actions { display: flex; flex-wrap: wrap; gap: 12px; margin-top: 28px; }
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      min-height: 52px;
+      padding: 0 22px;
+      border-radius: 16px;
+      text-decoration: none;
+      font-weight: 900;
+      transition: transform .2s ease, box-shadow .2s ease;
+    }
+    .btn:hover { transform: translateY(-3px); }
+    .btn-primary { background: linear-gradient(135deg, var(--blue), var(--purple)); color: #fff; box-shadow: 0 18px 42px rgba(37,99,235,.24); }
+    .btn-secondary { background: #fff; border: 1px solid var(--line); color: var(--ink); }
+    .hero-stats { display: grid; grid-template-columns: repeat(3, 1fr); gap: 12px; margin-top: 32px; }
+    .hero-stat {
+      padding: 16px;
+      border: 1px solid rgba(255,255,255,.78);
+      border-radius: 20px;
+      background: rgba(255,255,255,.62);
+      box-shadow: 0 14px 36px rgba(15,23,42,.06);
+    }
+    .hero-stat strong { display: block; font-size: 1.7rem; letter-spacing: -.06em; }
+    .hero-stat span { color: var(--muted); font-size: .84rem; font-weight: 700; }
+    .dashboard {
+      border: 1px solid rgba(255,255,255,.8);
+      border-radius: 30px;
+      background: rgba(255,255,255,.78);
+      box-shadow: var(--shadow);
+      padding: 16px;
+      position: relative;
+      overflow: hidden;
+    }
+    .dashboard::before {
+      content: "";
+      position: absolute;
+      width: 220px;
+      height: 220px;
+      border-radius: 50%;
+      background: rgba(37,99,235,.18);
+      right: -70px;
+      top: -80px;
+      filter: blur(6px);
+      animation: blob 7s ease-in-out infinite;
+    }
+    .dash-top { display: flex; justify-content: space-between; align-items: center; gap: 18px; padding: 8px 8px 16px; position: relative; }
+    .dash-title { font-weight: 900; letter-spacing: -.04em; }
+    .dash-tabs { display: flex; gap: 8px; }
+    .dash-tabs span { width: 9px; height: 9px; border-radius: 50%; background: #cbd5e1; }
+    .dash-tabs span:nth-child(2) { background: var(--orange); }
+    .dash-tabs span:nth-child(3) { background: var(--green); }
+    .dash-grid { display: grid; grid-template-columns: 1fr .72fr; gap: 12px; position: relative; }
+    .panel {
+      border: 1px solid var(--line);
+      border-radius: 22px;
+      background: var(--surface);
+      padding: 18px;
+      box-shadow: 0 12px 34px rgba(15,23,42,.06);
+    }
+    .panel.dark { background: var(--dark); color: #fff; border-color: rgba(255,255,255,.08); }
+    .panel-label { color: var(--muted); font-size: .78rem; font-weight: 900; text-transform: uppercase; letter-spacing: .1em; }
+    .panel.dark .panel-label { color: #93a4bd; }
+    .metric { margin: 8px 0 12px; font-size: 2.6rem; line-height: 1; letter-spacing: -.08em; font-weight: 950; }
+    .chart { height: 180px; display: flex; align-items: end; gap: 10px; padding-top: 16px; }
+    .bar {
+      flex: 1;
+      min-width: 18px;
+      border-radius: 12px 12px 5px 5px;
+      background: linear-gradient(180deg, var(--blue-2), var(--blue));
+      transform-origin: bottom;
+      animation: barGrow 2s ease-in-out infinite alternate;
+    }
+    .bar:nth-child(2) { height: 58%; animation-delay: .15s; }
+    .bar:nth-child(3) { height: 78%; animation-delay: .3s; background: linear-gradient(180deg, #a78bfa, var(--purple)); }
+    .bar:nth-child(4) { height: 46%; animation-delay: .45s; }
+    .bar:nth-child(5) { height: 88%; animation-delay: .6s; background: linear-gradient(180deg, #34d399, var(--green)); }
+    .bar:nth-child(1) { height: 64%; }
+    .task-list { display: grid; gap: 10px; margin-top: 14px; }
+    .task { display: flex; align-items: center; gap: 10px; padding: 12px; border-radius: 14px; background: rgba(37,99,235,.06); color: var(--muted); font-size: .9rem; font-weight: 750; }
+    .check { width: 18px; height: 18px; display: grid; place-items: center; border-radius: 50%; background: var(--green); color: #fff; font-size: .72rem; flex: 0 0 auto; }
+    .side-stack { display: grid; gap: 12px; }
+    .mini-metric { display: flex; justify-content: space-between; align-items: center; gap: 12px; }
+    .mini-metric strong { font-size: 1.5rem; letter-spacing: -.06em; }
+    .progress { height: 9px; border-radius: 999px; background: #e5e7eb; overflow: hidden; margin-top: 12px; }
+    .progress span { display: block; height: 100%; border-radius: inherit; background: linear-gradient(90deg, var(--blue), var(--purple)); animation: progress 3s ease-in-out infinite; }
+    section { padding: 74px 0; }
+    .section-head { display: flex; justify-content: space-between; gap: 30px; align-items: end; margin-bottom: 28px; }
+    .kicker { color: var(--blue); font-weight: 950; letter-spacing: .13em; text-transform: uppercase; font-size: .78rem; }
+    .section-title { max-width: 760px; margin-top: 10px; font-size: clamp(2.2rem, 4.5vw, 4.5rem); line-height: .95; letter-spacing: -.07em; font-weight: 950; }
+    .section-copy { max-width: 410px; color: var(--muted); }
+    .solution-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 16px; }
+    .solution {
+      min-height: 320px;
+      padding: 24px;
+      border: 1px solid rgba(255,255,255,.78);
+      border-radius: var(--radius);
+      background: rgba(255,255,255,.66);
+      box-shadow: 0 18px 48px rgba(15,23,42,.07);
+      position: relative;
+      overflow: hidden;
+      transition: transform .22s ease, box-shadow .22s ease;
+    }
+    .solution:hover { transform: translateY(-7px); box-shadow: 0 24px 60px rgba(37,99,235,.13); }
+    .solution::after {
+      content: "";
+      position: absolute;
+      inset: auto 20px 20px auto;
+      width: 92px;
+      height: 92px;
+      border-radius: 28px;
+      background: linear-gradient(135deg, rgba(37,99,235,.12), rgba(124,58,237,.12));
+      transform: rotate(12deg);
+    }
+    .solution-icon { width: 50px; height: 50px; display: grid; place-items: center; border-radius: 16px; background: var(--dark); color: #fff; font-weight: 950; margin-bottom: 58px; }
+    .solution h3 { font-size: 1.45rem; line-height: 1.08; letter-spacing: -.04em; margin-bottom: 12px; }
+    .solution p { color: var(--muted); position: relative; z-index: 1; }
+    .flow {
+      border-radius: 34px;
+      border: 1px solid rgba(255,255,255,.8);
+      background: rgba(255,255,255,.68);
+      padding: 22px;
+      box-shadow: 0 18px 54px rgba(15,23,42,.07);
+      overflow: hidden;
+    }
+    .flow-track { display: grid; grid-template-columns: repeat(4, 1fr); gap: 14px; position: relative; }
+    .flow-step {
+      padding: 22px;
+      border-radius: 24px;
+      background: var(--surface);
+      border: 1px solid var(--line);
+      min-height: 210px;
+      position: relative;
+    }
+    .flow-step::before {
+      content: "";
+      position: absolute;
+      top: 30px;
+      right: -22px;
+      width: 30px;
+      height: 2px;
+      background: linear-gradient(90deg, var(--blue), transparent);
+      z-index: 2;
+    }
+    .flow-step:last-child::before { display: none; }
+    .step-num { color: var(--blue); font-weight: 950; margin-bottom: 40px; }
+    .flow-step h3 { letter-spacing: -.04em; margin-bottom: 8px; }
+    .flow-step p { color: var(--muted); font-size: .95rem; }
+    .case-strip {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 16px;
+    }
+    .case-card {
+      padding: 28px;
+      border-radius: 30px;
+      background: var(--dark);
+      color: #fff;
+      min-height: 290px;
+      position: relative;
+      overflow: hidden;
+    }
+    .case-card:nth-child(2) { background: linear-gradient(135deg, var(--blue), var(--purple)); }
+    .case-card::before {
+      content: "";
+      position: absolute;
+      right: -60px;
+      top: -60px;
+      width: 190px;
+      height: 190px;
+      border-radius: 50%;
+      background: rgba(255,255,255,.12);
+    }
+    .case-card h3 { max-width: 420px; font-size: clamp(1.8rem, 3vw, 3rem); line-height: .96; letter-spacing: -.07em; margin-bottom: 18px; position: relative; }
+    .case-card p { color: rgba(255,255,255,.72); position: relative; }
+    .case-tags { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 28px; position: relative; }
+    .case-tags span { padding: 8px 11px; border-radius: 999px; background: rgba(255,255,255,.12); font-size: .8rem; font-weight: 850; }
+    .cta {
+      margin: 70px 0 0;
+      padding: clamp(30px, 6vw, 58px);
+      border-radius: 38px;
+      background:
+        radial-gradient(circle at 80% 10%, rgba(96,165,250,.32), transparent 34%),
+        var(--surface);
+      border: 1px solid rgba(255,255,255,.9);
+      box-shadow: var(--shadow);
+      display: grid;
+      grid-template-columns: 1fr auto;
+      gap: 28px;
+      align-items: center;
+    }
+    .cta h2 { font-size: clamp(2.2rem, 5vw, 5rem); line-height: .92; letter-spacing: -.08em; }
+    .cta p { color: var(--muted); max-width: 620px; margin-top: 12px; }
+    .reveal { opacity: 0; transform: translateY(24px); transition: opacity .65s ease, transform .65s ease; }
+    .reveal.visible { opacity: 1; transform: translateY(0); }
+    @keyframes blob { 50% { transform: translate(-28px, 34px) scale(1.08); } }
+    @keyframes barGrow { from { transform: scaleY(.72); } to { transform: scaleY(1); } }
+    @keyframes progress { 0%, 100% { width: 56%; } 50% { width: 88%; } }
+    @media (max-width: 980px) {
+      .nav-pills { display: none; }
+      .hero-grid, .solution-grid, .flow-track, .case-strip, .cta { grid-template-columns: 1fr; }
+      .dash-grid { grid-template-columns: 1fr; }
+      .hero-stats { grid-template-columns: 1fr; }
+      .section-head { display: block; }
+      .section-copy { margin-top: 12px; }
+      .flow-step::before { display: none; }
+    }
+    @media (prefers-reduced-motion: reduce) {
+      *, *::before, *::after { animation: none !important; transition: none !important; scroll-behavior: auto !important; }
+      .reveal { opacity: 1; transform: none; }
+    }
+  </style>
+</head>
+<body>
+  <div class="app-shell">
+    <header class="nav">
+      <a class="brand" href="index.html"><span class="brand-icon">IB</span> Izaias Bessa Studio</a>
+      <ul class="nav-pills">
+        <li><a class="active" href="#solucoes">Solucoes</a></li>
+        <li><a href="#processo">Processo</a></li>
+        <li><a href="#cases">Cases</a></li>
+      </ul>
+      <a class="nav-cta" href="https://wa.me/5511998110569" target="_blank" rel="noopener">Comecar</a>
+    </header>
+
+    <main>
+      <section class="hero">
+        <div class="container hero-grid">
+          <div>
+            <div class="badge"><span class="badge-dot"></span> Design orientado a resultado</div>
+            <h1>Seu site como um <span>produto digital.</span></h1>
+            <p class="lead">
+              Uma direcao visual com dashboard, metricas e fluxo de entrega. Funciona muito bem para mostrar que voce
+              cria sites, sistemas e automacoes com foco em negocio, nao apenas telas bonitas.
+            </p>
+            <div class="hero-actions">
+              <a class="btn btn-primary" href="https://wa.me/5511998110569" target="_blank" rel="noopener">Quero essa abordagem</a>
+              <a class="btn btn-secondary" href="#solucoes">Ver estrutura</a>
+            </div>
+            <div class="hero-stats">
+              <div class="hero-stat"><strong>100</strong><span>SEO em cases</span></div>
+              <div class="hero-stat"><strong>5-10</strong><span>dias para LP</span></div>
+              <div class="hero-stat"><strong>1:1</strong><span>dev direto</span></div>
+            </div>
+          </div>
+
+          <aside class="dashboard" aria-label="Dashboard da proposta">
+            <div class="dash-top">
+              <span class="dash-title">Painel de crescimento</span>
+              <div class="dash-tabs"><span></span><span></span><span></span></div>
+            </div>
+            <div class="dash-grid">
+              <div class="panel">
+                <p class="panel-label">Conversao estimada</p>
+                <div class="metric">+38%</div>
+                <p style="color: var(--muted);">Hero, prova social e CTA organizados para reduzir duvida.</p>
+                <div class="chart" aria-hidden="true">
+                  <span class="bar"></span><span class="bar"></span><span class="bar"></span><span class="bar"></span><span class="bar"></span>
+                </div>
+              </div>
+              <div class="side-stack">
+                <div class="panel dark">
+                  <p class="panel-label">Status</p>
+                  <div class="metric">Live</div>
+                  <p style="color: #93a4bd;">Layout pronto para demonstrar valor em segundos.</p>
+                </div>
+                <div class="panel">
+                  <div class="mini-metric"><span class="panel-label">Projeto</span><strong>86%</strong></div>
+                  <div class="progress"><span></span></div>
+                </div>
+              </div>
+            </div>
+            <div class="task-list">
+              <div class="task"><span class="check">✓</span> Diagnostico do negocio</div>
+              <div class="task"><span class="check">✓</span> UX, copy e SEO tecnico</div>
+              <div class="task"><span class="check">✓</span> Deploy, metricas e suporte</div>
+            </div>
+          </aside>
+        </div>
+      </section>
+
+      <section id="solucoes">
+        <div class="container">
+          <div class="section-head reveal">
+            <div>
+              <p class="kicker">Direcao 03</p>
+              <h2 class="section-title">Transformar servicos em produtos claros.</h2>
+            </div>
+            <p class="section-copy">Esta proposta cria sensacao de organizacao e metodo. O cliente entende rapido o que voce entrega e por que isso importa.</p>
+          </div>
+          <div class="solution-grid">
+            <article class="solution reveal">
+              <div class="solution-icon">LP</div>
+              <h3>Landing pages que explicam e convertem</h3>
+              <p>Hero forte, blocos de prova, FAQ de objecoes e CTA para WhatsApp no momento certo.</p>
+            </article>
+            <article class="solution reveal">
+              <div class="solution-icon">SYS</div>
+              <h3>Sistemas com cara de produto real</h3>
+              <p>Dashboards, paineis, CRMs e fluxos internos apresentados de forma visual e tangivel.</p>
+            </article>
+            <article class="solution reveal">
+              <div class="solution-icon">API</div>
+              <h3>Automacoes que mostram economia</h3>
+              <p>Integrações, bots e scripts explicados como ganho de tempo, controle e previsibilidade.</p>
+            </article>
+          </div>
+        </div>
+      </section>
+
+      <section id="processo">
+        <div class="container">
+          <div class="section-head reveal">
+            <div>
+              <p class="kicker">Processo visual</p>
+              <h2 class="section-title">Um caminho simples do problema ao deploy.</h2>
+            </div>
+            <p class="section-copy">A pagina pode mostrar que existe metodo, prazo e acompanhamento, diminuindo inseguranca antes do contato.</p>
+          </div>
+          <div class="flow reveal">
+            <div class="flow-track">
+              <article class="flow-step"><div class="step-num">01</div><h3>Diagnostico</h3><p>Entender objetivo, publico e prioridades antes de desenhar qualquer tela.</p></article>
+              <article class="flow-step"><div class="step-num">02</div><h3>Prototipo</h3><p>Estruturar conteudo, layout e CTAs para validar a direcao da pagina.</p></article>
+              <article class="flow-step"><div class="step-num">03</div><h3>Codigo</h3><p>Implementar com performance, SEO tecnico e integracoes necessarias.</p></article>
+              <article class="flow-step"><div class="step-num">04</div><h3>Entrega</h3><p>Publicar, medir e ajustar os pontos que impactam conversao.</p></article>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <section id="cases">
+        <div class="container">
+          <div class="section-head reveal">
+            <div>
+              <p class="kicker">Apresentacao de cases</p>
+              <h2 class="section-title">Resultados como cards de produto.</h2>
+            </div>
+            <p class="section-copy">Aqui os projetos aparecem com metricas, tags e contexto rapido, como se fossem funcionalidades entregues.</p>
+          </div>
+          <div class="case-strip">
+            <article class="case-card reveal">
+              <h3>Psicologas com presenca digital mais confiavel.</h3>
+              <p>Espaco para destacar sites reais, feedbacks e performance Lighthouse de forma compacta.</p>
+              <div class="case-tags"><span>SEO</span><span>WhatsApp</span><span>Blog</span></div>
+            </article>
+            <article class="case-card reveal">
+              <h3>Sistemas e automacoes com valor mais facil de entender.</h3>
+              <p>Use cards, fluxos e mini dashboards para explicar projetos tecnicos sem depender de texto longo.</p>
+              <div class="case-tags"><span>Dashboard</span><span>CRM</span><span>API</span></div>
+            </article>
+          </div>
+
+          <div class="cta reveal">
+            <div>
+              <h2>Uma home que parece uma plataforma, nao um cartao de visita.</h2>
+              <p>Boa escolha se voce quer vender desenvolvimento como solucao mensuravel e organizada.</p>
+            </div>
+            <a class="btn btn-primary" href="https://wa.me/5511998110569" target="_blank" rel="noopener">Falar sobre esta direcao</a>
+          </div>
+        </div>
+      </section>
+    </main>
+  </div>
+
+  <script>
+    const observer = new IntersectionObserver((entries) => {
+      entries.forEach((entry) => {
+        if (entry.isIntersecting) entry.target.classList.add('visible');
+      });
+    }, { threshold: 0.14 });
+    document.querySelectorAll('.reveal').forEach((el) => observer.observe(el));
+
+    const navLinks = document.querySelectorAll('.nav-pills a');
+    navLinks.forEach((link) => {
+      link.addEventListener('click', () => {
+        navLinks.forEach((item) => item.classList.remove('active'));
+        link.classList.add('active');
+      });
+    });
+  </script>
+</body>
+</html>

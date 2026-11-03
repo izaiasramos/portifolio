@@ -1,0 +1,105 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Lab 3D — Protótipo 1 | Izaias Bessa</title>
+  <meta name="description" content="Protótipo isolado: uma cena 3D mínima para validar WebGL no portfólio." />
+  <meta name="robots" content="noindex, nofollow" />
+  <link rel="icon" type="image/svg+xml" href="../assets/favicon.svg" />
+  <meta name="theme-color" content="#0a0a0f" />
+  <link rel="preload" href="../assets/fonts/inter-latin-800.woff2" as="font" type="font/woff2" crossorigin />
+  <link rel="preload" href="../assets/fonts/inter-latin-400.woff2" as="font" type="font/woff2" crossorigin />
+  <link rel="stylesheet" href="../assets/css/fonts-inter.css" />
+  <link rel="stylesheet" href="../assets/css/fonts-fira.css" media="print" onload="this.media='all'" />
+  <noscript>
+    <link rel="stylesheet" href="../assets/css/fonts-fira.css" />
+  </noscript>
+  <link rel="stylesheet" href="./lab.css" />
+</head>
+
+<body>
+  <a class="skip-link" href="#conteudo">Ir para o conteúdo</a>
+
+  <header class="topbar">
+    <a class="brand" href="../index.html">Izaias<span>.</span></a>
+    <p class="topbar-meta">Protótipo 1 · isolado da home</p>
+    <a class="topbar-back" href="../index.html">← Voltar ao portfólio</a>
+  </header>
+
+  <main id="conteudo">
+    <section class="intro">
+      <p class="eyebrow">Lab 3D</p>
+      <h1>Uma cena. Um objeto. Mouse.</h1>
+      <p class="lede">
+        Validação mínima da spec: câmera, luz, um monitor 3D e interação.
+        Three.js só carrega quando o palco entra na tela. Projetos reais
+        continuam no HTML abaixo — o 3D não é a única forma de ler isto.
+      </p>
+    </section>
+
+    <section class="stage-wrap" data-lab>
+      <div class="stage" data-lab-stage>
+        <canvas data-lab-canvas aria-hidden="true"></canvas>
+
+        <div class="fallback" data-lab-fallback hidden>
+          <div class="fallback-monitor" aria-hidden="true">
+            <div class="fallback-screen">
+              <p>~/portfolio</p>
+              <p class="muted">versão HTML do palco</p>
+            </div>
+          </div>
+          <p class="fallback-copy" data-lab-fallback-copy>
+            A experiência 3D não foi iniciada. O conteúdo abaixo continua disponível.
+          </p>
+        </div>
+
+        <p class="hint" data-lab-hint>Mova o ponteiro sobre o palco. No celular, arraste.</p>
+      </div>
+
+      <aside class="hud" aria-live="polite">
+        <h2 class="hud-title">Telemetria do protótipo</h2>
+        <dl>
+          <div>
+            <dt>WebGL</dt>
+            <dd data-lab-webgl>—</dd>
+          </div>
+          <div>
+            <dt>Three.js</dt>
+            <dd data-lab-three>aguardando viewport</dd>
+          </div>
+          <div>
+            <dt>FPS</dt>
+            <dd data-lab-fps>—</dd>
+          </div>
+          <div>
+            <dt>Movimento</dt>
+            <dd data-lab-motion>—</dd>
+          </div>
+        </dl>
+      </aside>
+    </section>
+
+    <section class="readable" aria-labelledby="html-title">
+      <h2 id="html-title">O que este protótipo valida</h2>
+      <ul>
+        <li>Cena + câmera + luz + um objeto (estação / monitor)</li>
+        <li>Animação idle e reação ao mouse ou ao toque</li>
+        <li>Carregamento sob demanda do Three.js (CDN, só nesta página)</li>
+        <li>Pausa fora da tela e com a aba oculta</li>
+        <li>Fallback se não houver WebGL ou se <code>prefers-reduced-motion</code> estiver ativo</li>
+      </ul>
+      <p>
+        Nada disto está ligado na home de produção. Para ver o fallback sem
+        desligar o WebGL, abra <a href="./?fallback=1">lab/?fallback=1</a>.
+        Se o FPS no celular ficar estável e o fallback for claro, o próximo
+        passo é o Protótipo 2: painel com um projeto real.
+      </p>
+    </section>
+  </main>
+
+  <script type="module" src="./scene.js"></script>
+</body>
+
+</html>

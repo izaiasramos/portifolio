@@ -1,0 +1,1136 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Proposta 05 Completa - SaaS Premium | Izaias Bessa</title>
+  <meta name="description" content="Proposta de redesign SaaS Premium para o portfólio de Izaias Bessa, focada em conversão de leads para sites, sistemas web e automações." />
+  <meta name="robots" content="noindex, nofollow" />
+  <link rel="icon" type="image/svg+xml" href="assets/favicon.svg" />
+  <link rel="stylesheet" href="assets/css/fonts-inter.css" />
+  <style>
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+    :root {
+      --bg: #070a13;
+      --bg-soft: #0b1020;
+      --panel: rgba(12, 17, 31, .78);
+      --panel-2: rgba(18, 25, 45, .86);
+      --panel-3: rgba(255, 255, 255, .055);
+      --line: rgba(148, 163, 184, .18);
+      --line-strong: rgba(56, 189, 248, .34);
+      --ink: #f8fafc;
+      --muted: #94a3b8;
+      --soft: #cbd5e1;
+      --blue: #38bdf8;
+      --violet: #8b5cf6;
+      --pink: #ec4899;
+      --green: #22c55e;
+      --amber: #f59e0b;
+      --dark: #020617;
+      --shadow: 0 28px 90px rgba(2, 6, 23, .55);
+      --radius: 28px;
+    }
+    html { scroll-behavior: smooth; }
+    body {
+      min-height: 100vh;
+      background:
+        radial-gradient(circle at 18% 10%, rgba(56,189,248,.18), transparent 28%),
+        radial-gradient(circle at 78% 0%, rgba(139,92,246,.28), transparent 32%),
+        radial-gradient(circle at 66% 84%, rgba(236,72,153,.13), transparent 34%),
+        var(--bg);
+      color: var(--ink);
+      font-family: Inter, system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+      line-height: 1.55;
+      overflow-x: hidden;
+    }
+    body::before {
+      content: "";
+      position: fixed;
+      inset: 0;
+      z-index: -2;
+      background-image:
+        linear-gradient(rgba(148,163,184,.055) 1px, transparent 1px),
+        linear-gradient(90deg, rgba(148,163,184,.055) 1px, transparent 1px);
+      background-size: 70px 70px;
+      mask-image: radial-gradient(circle at 50% 8%, black, transparent 80%);
+    }
+    body::after {
+      content: "";
+      position: fixed;
+      inset: 0;
+      z-index: -1;
+      pointer-events: none;
+      background: radial-gradient(circle at var(--cursor-x, 50%) var(--cursor-y, 20%), rgba(56,189,248,.13), transparent 24%);
+    }
+    a { color: inherit; }
+    button, input, textarea { font: inherit; }
+    .container { width: min(1200px, calc(100% - 38px)); margin: 0 auto; }
+    .gradient-text {
+      background: linear-gradient(120deg, var(--blue), var(--violet), var(--pink));
+      -webkit-background-clip: text;
+      background-clip: text;
+      color: transparent;
+    }
+    .badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 9px;
+      padding: 8px 12px;
+      border: 1px solid rgba(56,189,248,.28);
+      border-radius: 999px;
+      background: rgba(56,189,248,.08);
+      color: #dff7ff;
+      font-size: .76rem;
+      font-weight: 900;
+      letter-spacing: .12em;
+      text-transform: uppercase;
+    }
+    .badge-dot {
+      width: 8px;
+      height: 8px;
+      border-radius: 50%;
+      background: var(--green);
+      box-shadow: 0 0 0 6px rgba(34,197,94,.12);
+    }
+    .nav {
+      position: sticky;
+      top: 0;
+      z-index: 40;
+      border-bottom: 1px solid var(--line);
+      background: rgba(7, 10, 19, .72);
+      backdrop-filter: blur(22px);
+    }
+    .nav-inner { min-height: 72px; display: flex; align-items: center; justify-content: space-between; gap: 20px; }
+    .brand { display: inline-flex; align-items: center; gap: 10px; text-decoration: none; font-weight: 950; letter-spacing: -.045em; }
+    .brand-mark {
+      width: 38px;
+      height: 38px;
+      display: grid;
+      place-items: center;
+      border-radius: 13px;
+      background: linear-gradient(135deg, var(--blue), var(--violet));
+      color: #fff;
+      box-shadow: 0 12px 34px rgba(56,189,248,.22);
+    }
+    .nav-links { display: flex; gap: 24px; list-style: none; color: var(--muted); font-size: .88rem; font-weight: 780; }
+    .nav-links a { text-decoration: none; transition: color .2s ease; }
+    .nav-links a:hover { color: var(--ink); }
+    .nav-actions { display: flex; align-items: center; gap: 10px; }
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      min-height: 52px;
+      padding: 0 22px;
+      border: 0;
+      border-radius: 15px;
+      text-decoration: none;
+      font-weight: 900;
+      cursor: pointer;
+      transition: transform .2s ease, box-shadow .2s ease, border-color .2s ease, background .2s ease;
+    }
+    .btn:hover { transform: translateY(-3px); }
+    .btn-primary { background: linear-gradient(135deg, var(--blue), var(--violet)); color: #fff; box-shadow: 0 18px 50px rgba(56,189,248,.2); }
+    .btn-soft { border: 1px solid var(--line); background: rgba(255,255,255,.045); color: var(--ink); }
+    .btn-wa { background: linear-gradient(135deg, #25d366, #128c7e); color: #fff; box-shadow: 0 18px 42px rgba(37,211,102,.18); }
+    .btn-small { min-height: 42px; padding: 0 16px; border-radius: 999px; font-size: .88rem; }
+    .mobile-cta { display: none; }
+    .hero { padding: 86px 0 76px; position: relative; }
+    .hero-grid { display: grid; grid-template-columns: minmax(0, .94fr) minmax(440px, .86fr); gap: 40px; align-items: center; }
+    .hero h1 {
+      margin: 22px 0 22px;
+      max-width: 830px;
+      font-size: clamp(3rem, 7vw, 6.7rem);
+      line-height: .9;
+      letter-spacing: -.085em;
+      font-weight: 950;
+    }
+    .hero-lead { max-width: 690px; color: var(--soft); font-size: clamp(1.08rem, 2vw, 1.28rem); }
+    .hero-lead strong { color: var(--ink); }
+    .hero-actions { display: flex; flex-wrap: wrap; gap: 12px; margin: 30px 0 24px; }
+    .intent-row { display: flex; flex-wrap: wrap; gap: 10px; align-items: center; color: var(--muted); font-size: .9rem; }
+    .intent-pill {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      padding: 9px 13px;
+      border: 1px solid var(--line);
+      border-radius: 999px;
+      background: rgba(255,255,255,.045);
+      text-decoration: none;
+      color: var(--ink);
+      font-weight: 800;
+      transition: border-color .2s ease, background .2s ease;
+    }
+    .intent-pill:hover { border-color: var(--line-strong); background: rgba(56,189,248,.09); }
+    .hero-proof-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 12px; max-width: 650px; margin-top: 30px; }
+    .proof-card {
+      border: 1px solid var(--line);
+      border-radius: 20px;
+      background: rgba(255,255,255,.045);
+      padding: 16px;
+    }
+    .proof-card strong { display: block; font-size: 1.8rem; line-height: 1; letter-spacing: -.07em; }
+    .proof-card span { display: block; margin-top: 7px; color: var(--muted); font-size: .82rem; font-weight: 760; }
+    .flow-lab {
+      border: 1px solid var(--line);
+      border-radius: 30px;
+      background: linear-gradient(180deg, rgba(255,255,255,.08), rgba(255,255,255,.035));
+      box-shadow: var(--shadow);
+      padding: 18px;
+      position: relative;
+      overflow: hidden;
+    }
+    .flow-lab::before {
+      content: "";
+      position: absolute;
+      inset: -140px -90px auto auto;
+      width: 290px;
+      height: 290px;
+      border-radius: 50%;
+      background: rgba(139,92,246,.26);
+      filter: blur(18px);
+      animation: aurora 8s ease-in-out infinite;
+    }
+    .lab-head { display: flex; justify-content: space-between; align-items: center; gap: 18px; padding: 8px 8px 18px; position: relative; }
+    .lab-title { font-weight: 900; letter-spacing: -.04em; }
+    .lab-status { color: var(--green); font-size: .82rem; font-weight: 900; }
+    .automation-map {
+      position: relative;
+      min-height: 410px;
+      border-radius: 24px;
+      background: rgba(2,6,23,.52);
+      border: 1px solid rgba(148,163,184,.12);
+      overflow: hidden;
+    }
+    .automation-map svg { position: absolute; inset: 0; width: 100%; height: 100%; pointer-events: none; }
+    .path {
+      fill: none;
+      stroke: url(#lineGradient);
+      stroke-width: 3;
+      stroke-dasharray: 10 12;
+      animation: dash 1.4s linear infinite;
+      opacity: .72;
+    }
+    .node {
+      position: absolute;
+      width: min(190px, 42%);
+      border: 1px solid rgba(148,163,184,.2);
+      border-radius: 18px;
+      background: rgba(15,23,42,.9);
+      color: var(--ink);
+      padding: 16px;
+      text-align: left;
+      cursor: pointer;
+      transition: transform .2s ease, border-color .2s ease, box-shadow .2s ease;
+    }
+    .node:hover, .node.active { transform: translateY(-5px); border-color: rgba(56,189,248,.58); box-shadow: 0 0 34px rgba(56,189,248,.18); }
+    .node:nth-of-type(1) { left: 28px; top: 42px; }
+    .node:nth-of-type(2) { right: 32px; top: 52px; }
+    .node:nth-of-type(3) { left: 54px; bottom: 52px; }
+    .node:nth-of-type(4) { right: 42px; bottom: 42px; }
+    .node-num { color: var(--blue); font-weight: 950; font-size: .82rem; }
+    .node h3 { margin: 8px 0 6px; font-size: 1rem; }
+    .node p { color: var(--muted); font-size: .84rem; }
+    .insight {
+      position: absolute;
+      left: 50%;
+      top: 50%;
+      transform: translate(-50%, -50%);
+      width: min(238px, 52%);
+      padding: 18px;
+      border-radius: 22px;
+      border: 1px solid rgba(56,189,248,.24);
+      background: rgba(7,10,19,.9);
+      text-align: center;
+      box-shadow: 0 20px 60px rgba(0,0,0,.28);
+    }
+    .insight strong { display: block; font-size: 2.7rem; letter-spacing: -.08em; }
+    .insight span { color: var(--muted); font-size: .86rem; }
+    .lab-footer {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 10px;
+      margin-top: 12px;
+    }
+    .lab-mini {
+      border: 1px solid var(--line);
+      border-radius: 16px;
+      background: rgba(255,255,255,.04);
+      padding: 12px;
+      color: var(--muted);
+      font-size: .82rem;
+      font-weight: 750;
+    }
+    .lab-mini b { color: var(--ink); display: block; margin-bottom: 4px; }
+    .trust-strip {
+      border-top: 1px solid var(--line);
+      border-bottom: 1px solid var(--line);
+      background: rgba(255,255,255,.035);
+      overflow: hidden;
+    }
+    .trust-track {
+      width: max-content;
+      display: flex;
+      gap: 36px;
+      padding: 18px 0;
+      color: var(--muted);
+      font-size: .86rem;
+      font-weight: 850;
+      text-transform: uppercase;
+      letter-spacing: .1em;
+      animation: marquee 28s linear infinite;
+    }
+    section { padding: 82px 0; }
+    .section-head { display: flex; justify-content: space-between; gap: 28px; align-items: end; margin-bottom: 32px; }
+    .kicker { color: var(--blue); font-size: .78rem; font-weight: 950; text-transform: uppercase; letter-spacing: .13em; }
+    .section-title { max-width: 800px; margin-top: 10px; font-size: clamp(2.2rem, 4.6vw, 4.8rem); line-height: .94; letter-spacing: -.075em; font-weight: 950; }
+    .section-copy { max-width: 430px; color: var(--muted); }
+    .problem-grid, .services-grid, .case-grid, .blog-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 16px; }
+    .problem-card, .service-card, .case-card, .blog-card, .stack-card, .faq-item, .testimonial-card, .process-step, .roi-panel {
+      border: 1px solid var(--line);
+      border-radius: var(--radius);
+      background: var(--panel);
+      box-shadow: 0 18px 50px rgba(2,6,23,.18);
+    }
+    .problem-card {
+      min-height: 260px;
+      padding: 24px;
+      position: relative;
+      overflow: hidden;
+    }
+    .problem-card::before, .service-card::before, .case-card::before {
+      content: "";
+      position: absolute;
+      inset: 0;
+      background: radial-gradient(circle at var(--mx, 50%) var(--my, 20%), rgba(56,189,248,.18), transparent 34%);
+      opacity: 0;
+      transition: opacity .2s ease;
+    }
+    .problem-card:hover::before, .service-card:hover::before, .case-card:hover::before { opacity: 1; }
+    .problem-card span { color: var(--pink); font-weight: 950; }
+    .problem-card h3 { margin: 54px 0 12px; font-size: 1.35rem; line-height: 1.08; letter-spacing: -.04em; position: relative; }
+    .problem-card p { color: var(--muted); position: relative; }
+    .services-grid { align-items: stretch; }
+    .service-card {
+      min-height: 540px;
+      padding: 24px;
+      position: relative;
+      overflow: hidden;
+      display: flex;
+      flex-direction: column;
+    }
+    .service-card.featured { border-color: rgba(56,189,248,.46); background: linear-gradient(180deg, rgba(56,189,248,.13), rgba(12,17,31,.78)); }
+    .service-badge {
+      align-self: flex-start;
+      padding: 7px 10px;
+      border-radius: 999px;
+      background: rgba(34,197,94,.12);
+      color: #bdf8d0;
+      font-size: .72rem;
+      font-weight: 900;
+      text-transform: uppercase;
+      letter-spacing: .1em;
+      position: relative;
+    }
+    .service-icon {
+      width: 56px;
+      height: 56px;
+      display: grid;
+      place-items: center;
+      border: 1px solid rgba(56,189,248,.24);
+      border-radius: 17px;
+      background: rgba(56,189,248,.1);
+      color: var(--blue);
+      font-weight: 950;
+      margin: 22px 0 48px;
+      position: relative;
+    }
+    .service-card h3 { font-size: 1.55rem; letter-spacing: -.05em; line-height: 1.08; position: relative; }
+    .price { margin: 14px 0; position: relative; }
+    .price small { display: block; color: var(--muted); font-weight: 800; }
+    .price strong { font-size: 1.8rem; letter-spacing: -.06em; }
+    .service-card p { color: var(--muted); position: relative; }
+    .service-list { list-style: none; display: grid; gap: 10px; margin: 20px 0 24px; color: var(--soft); position: relative; }
+    .service-list li { display: flex; gap: 9px; }
+    .service-list li::before { content: "✓"; color: var(--green); font-weight: 950; }
+    .service-card .btn { margin-top: auto; width: 100%; position: relative; }
+    .process-wrap {
+      border: 1px solid var(--line);
+      border-radius: 34px;
+      background: rgba(255,255,255,.045);
+      padding: 20px;
+      overflow: hidden;
+    }
+    .process-line { display: grid; grid-template-columns: repeat(4, 1fr); gap: 14px; position: relative; }
+    .process-step { min-height: 230px; padding: 22px; position: relative; overflow: hidden; }
+    .process-step::after {
+      content: "";
+      position: absolute;
+      left: 22px;
+      right: 22px;
+      bottom: 20px;
+      height: 3px;
+      border-radius: 999px;
+      background: linear-gradient(90deg, var(--blue), var(--violet));
+      transform: scaleX(0);
+      transform-origin: left;
+      transition: transform .5s ease;
+    }
+    .process-step.visible::after { transform: scaleX(1); }
+    .step-num { color: var(--blue); font-weight: 950; margin-bottom: 52px; }
+    .process-step h3 { margin-bottom: 10px; letter-spacing: -.04em; }
+    .process-step p { color: var(--muted); font-size: .95rem; }
+    .case-card {
+      min-height: 560px;
+      overflow: hidden;
+      display: flex;
+      flex-direction: column;
+      position: relative;
+    }
+    .case-card.featured { grid-column: span 2; }
+    .case-media {
+      height: 250px;
+      background: rgba(2,6,23,.72);
+      border-bottom: 1px solid var(--line);
+      overflow: hidden;
+      position: relative;
+    }
+    .case-media video, .case-media img { width: 100%; height: 100%; object-fit: cover; display: block; opacity: .9; }
+    .case-placeholder {
+      height: 100%;
+      display: grid;
+      place-items: center;
+      font-size: clamp(3rem, 8vw, 6rem);
+      font-weight: 950;
+      letter-spacing: -.08em;
+      background:
+        radial-gradient(circle at 70% 28%, rgba(56,189,248,.24), transparent 34%),
+        linear-gradient(135deg, rgba(56,189,248,.12), rgba(139,92,246,.08));
+      color: rgba(255,255,255,.75);
+    }
+    .case-body { padding: 24px; display: flex; flex-direction: column; flex: 1; position: relative; }
+    .tags { display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: 18px; }
+    .tag {
+      display: inline-flex;
+      align-items: center;
+      padding: 6px 9px;
+      border: 1px solid var(--line);
+      border-radius: 999px;
+      color: var(--soft);
+      background: rgba(255,255,255,.045);
+      font-size: .76rem;
+      font-weight: 850;
+    }
+    .case-body h3 { font-size: 1.45rem; line-height: 1.08; letter-spacing: -.05em; margin-bottom: 12px; }
+    .case-body p { color: var(--muted); }
+    .case-metrics { display: flex; flex-wrap: wrap; gap: 10px; margin: 20px 0; }
+    .case-metrics span {
+      flex: 1 1 120px;
+      border: 1px solid var(--line);
+      border-radius: 16px;
+      padding: 11px;
+      color: var(--muted);
+      font-size: .8rem;
+      font-weight: 800;
+    }
+    .case-metrics strong { display: block; color: var(--ink); font-size: 1.15rem; }
+    .case-links { display: flex; flex-wrap: wrap; gap: 10px; margin-top: auto; }
+    .case-links a, .case-links span { color: var(--blue); font-weight: 900; text-decoration: none; font-size: .92rem; }
+    .roi { display: grid; grid-template-columns: .92fr 1.08fr; gap: 18px; align-items: stretch; }
+    .roi-panel { padding: 26px; }
+    .options { display: flex; flex-wrap: wrap; gap: 10px; margin-top: 22px; }
+    .chip {
+      border: 1px solid var(--line);
+      border-radius: 999px;
+      background: rgba(255,255,255,.045);
+      color: var(--ink);
+      padding: 10px 13px;
+      cursor: pointer;
+      font-weight: 850;
+    }
+    .chip.active { background: rgba(56,189,248,.14); border-color: rgba(56,189,248,.48); color: #dff7ff; }
+    .score { font-size: clamp(4rem, 10vw, 8rem); line-height: .85; letter-spacing: -.1em; font-weight: 950; }
+    .bars { display: grid; gap: 14px; margin: 22px 0 24px; }
+    .bar-row span { display: flex; justify-content: space-between; color: var(--muted); font-size: .86rem; font-weight: 850; margin-bottom: 7px; }
+    .bar { height: 12px; border-radius: 999px; background: rgba(148,163,184,.14); overflow: hidden; }
+    .bar i { display: block; height: 100%; width: var(--w); border-radius: inherit; background: linear-gradient(90deg, var(--blue), var(--violet)); transition: width .35s ease; }
+    .roi-message {
+      border: 1px solid var(--line);
+      border-radius: 18px;
+      background: rgba(255,255,255,.04);
+      padding: 16px;
+      color: var(--soft);
+      margin-bottom: 16px;
+    }
+    .testimonials { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; }
+    .testimonial-card { padding: 24px; }
+    .testimonial-top { color: var(--green); font-weight: 900; font-size: .82rem; margin-bottom: 16px; }
+    .testimonial-card blockquote { font-size: clamp(1.3rem, 2vw, 1.8rem); line-height: 1.15; letter-spacing: -.045em; font-weight: 850; margin-bottom: 18px; }
+    .testimonial-card img { width: 100%; height: auto; border-radius: 14px; border: 1px solid var(--line); margin-top: 14px; }
+    .testimonial-author { color: var(--muted); font-size: .92rem; font-weight: 780; }
+    .stack-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 16px; }
+    .stack-card { padding: 22px; }
+    .stack-card h3 { margin-bottom: 12px; letter-spacing: -.04em; }
+    .pill-list { display: flex; flex-wrap: wrap; gap: 8px; }
+    .pill {
+      padding: 7px 10px;
+      border: 1px solid var(--line);
+      border-radius: 999px;
+      color: var(--soft);
+      background: rgba(255,255,255,.04);
+      font-size: .82rem;
+      font-weight: 800;
+    }
+    .blog-card { display: flex; flex-direction: column; min-height: 300px; padding: 22px; text-decoration: none; transition: transform .2s ease, border-color .2s ease; }
+    .blog-card:hover { transform: translateY(-6px); border-color: var(--line-strong); }
+    .blog-card small { color: var(--blue); font-weight: 900; text-transform: uppercase; letter-spacing: .1em; }
+    .blog-card h3 { margin: 34px 0 12px; font-size: 1.35rem; line-height: 1.08; letter-spacing: -.045em; }
+    .blog-card p { color: var(--muted); }
+    .blog-card span { margin-top: auto; color: var(--blue); font-weight: 900; }
+    .faq-list { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; }
+    .faq-item { padding: 0; overflow: hidden; }
+    .faq-item summary {
+      cursor: pointer;
+      padding: 20px;
+      font-weight: 900;
+      list-style: none;
+    }
+    .faq-item summary::-webkit-details-marker { display: none; }
+    .faq-item p { padding: 0 20px 20px; color: var(--muted); }
+    .final-cta {
+      padding: clamp(32px, 7vw, 76px);
+      border: 1px solid rgba(56,189,248,.3);
+      border-radius: 40px;
+      background:
+        radial-gradient(circle at 18% 0%, rgba(56,189,248,.24), transparent 34%),
+        radial-gradient(circle at 84% 10%, rgba(139,92,246,.24), transparent 34%),
+        rgba(255,255,255,.045);
+      text-align: center;
+      box-shadow: var(--shadow);
+    }
+    .final-cta h2 { font-size: clamp(2.5rem, 6vw, 6.2rem); line-height: .88; letter-spacing: -.09em; margin-bottom: 18px; }
+    .final-cta p { color: var(--soft); max-width: 720px; margin: 0 auto 28px; font-size: 1.1rem; }
+    .lead-form {
+      width: min(760px, 100%);
+      margin: 28px auto 0;
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 12px;
+      text-align: left;
+    }
+    .lead-form label { display: grid; gap: 7px; color: var(--soft); font-size: .86rem; font-weight: 850; }
+    .lead-form input, .lead-form textarea, .lead-form select {
+      width: 100%;
+      border: 1px solid var(--line);
+      border-radius: 14px;
+      background: rgba(2,6,23,.54);
+      color: var(--ink);
+      padding: 13px 14px;
+      outline: none;
+    }
+    .lead-form textarea, .lead-form .full { grid-column: 1 / -1; }
+    .lead-form textarea { min-height: 94px; resize: vertical; }
+    .lead-form input:focus, .lead-form textarea:focus, .lead-form select:focus { border-color: var(--line-strong); box-shadow: 0 0 0 3px rgba(56,189,248,.09); }
+    .form-status { grid-column: 1 / -1; color: var(--green); font-weight: 800; min-height: 1.4em; }
+    footer { padding: 34px 0 48px; color: var(--muted); border-top: 1px solid var(--line); }
+    .footer-grid { display: flex; justify-content: space-between; gap: 24px; flex-wrap: wrap; }
+    .reveal { opacity: 0; transform: translateY(24px); transition: opacity .65s ease, transform .65s ease; }
+    .reveal.visible { opacity: 1; transform: translateY(0); }
+    .floating-wa {
+      position: fixed;
+      right: 18px;
+      bottom: 18px;
+      z-index: 50;
+      display: inline-flex;
+      align-items: center;
+      gap: 9px;
+      min-height: 52px;
+      padding: 0 18px;
+      border-radius: 999px;
+      background: linear-gradient(135deg, #25d366, #128c7e);
+      color: #fff;
+      text-decoration: none;
+      font-weight: 950;
+      box-shadow: 0 18px 50px rgba(37,211,102,.28);
+    }
+    @keyframes dash { to { stroke-dashoffset: -22; } }
+    @keyframes aurora { 50% { transform: translate(-80px, 90px) scale(1.12); } }
+    @keyframes marquee { to { transform: translateX(-50%); } }
+    @media (max-width: 980px) {
+      .nav-links, .nav-actions .btn-soft { display: none; }
+      .mobile-cta { display: inline-flex; }
+      .hero-grid, .problem-grid, .services-grid, .case-grid, .roi, .testimonials, .stack-grid, .blog-grid, .faq-list, .process-line { grid-template-columns: 1fr; }
+      .hero { padding-top: 54px; }
+      .hero-proof-grid, .lab-footer { grid-template-columns: 1fr; }
+      .section-head { display: block; }
+      .section-copy { margin-top: 12px; }
+      .case-card.featured { grid-column: auto; }
+      .lead-form { grid-template-columns: 1fr; }
+    }
+    @media (max-width: 560px) {
+      .container { width: min(100% - 28px, 1200px); }
+      .automation-map { min-height: 650px; padding-top: 8px; }
+      .automation-map svg { display: none; }
+      .node, .insight { position: relative; inset: auto !important; transform: none; width: auto; margin: 12px; display: block; }
+      .nav-inner { min-height: 64px; }
+      .brand { font-size: .9rem; }
+      .floating-wa { left: 14px; right: 14px; justify-content: center; }
+    }
+    @media (prefers-reduced-motion: reduce) {
+      *, *::before, *::after { animation: none !important; transition: none !important; scroll-behavior: auto !important; }
+      .reveal { opacity: 1; transform: none; }
+    }
+  </style>
+</head>
+<body>
+  <nav class="nav">
+    <div class="container nav-inner">
+      <a class="brand" href="index.html"><span class="brand-mark">IB</span> Izaias Bessa</a>
+      <ul class="nav-links">
+        <li><a href="#diagnostico">Diagnóstico</a></li>
+        <li><a href="#servicos">Serviços</a></li>
+        <li><a href="#cases">Cases</a></li>
+        <li><a href="#simulador">Simulador</a></li>
+        <li><a href="#faq">FAQ</a></li>
+      </ul>
+      <div class="nav-actions">
+        <a class="btn btn-soft btn-small" href="https://calendar.app.google/Ng7huMLSD2pT2Gv8A" target="_blank" rel="noopener">Agendar 30 min</a>
+        <a class="btn btn-primary btn-small mobile-cta" href="https://wa.me/5511998110569" target="_blank" rel="noopener">WhatsApp</a>
+        <a class="btn btn-primary btn-small" href="#contato">Pedir diagnóstico</a>
+      </div>
+    </div>
+  </nav>
+
+  <main>
+    <section class="hero" id="topo">
+      <div class="container hero-grid">
+        <div class="reveal">
+          <div class="badge"><span class="badge-dot"></span> Sites, sistemas e automações para gerar oportunidades</div>
+          <h1>Seu site recebe visitas, mas ainda não vira <span class="gradient-text">lead qualificado?</span></h1>
+          <p class="hero-lead">
+            Eu construo presença digital, sistemas web e automações que mostram valor rápido, removem objeções e levam o visitante para a ação certa: WhatsApp, agenda ou orçamento.
+            <strong>Design bonito é o mínimo. O foco aqui é conversão.</strong>
+          </p>
+          <div class="hero-actions">
+            <a class="btn btn-wa" href="https://wa.me/5511998110569?text=Ol%C3%A1%20Izaias!%20Vim%20pelo%20seu%20portf%C3%B3lio%20e%20quero%20um%20diagn%C3%B3stico%20para%20converter%20mais%20leads." target="_blank" rel="noopener">Quero converter mais leads</a>
+            <a class="btn btn-soft" href="#cases">Ver provas reais</a>
+          </div>
+          <div class="intent-row">
+            <span>Falar direto sobre:</span>
+            <a class="intent-pill" href="https://wa.me/5511998110569?text=Ol%C3%A1%20Izaias!%20Quero%20um%20site%20profissional%20para%20captar%20mais%20clientes." target="_blank" rel="noopener">Site</a>
+            <a class="intent-pill" href="https://wa.me/5511998110569?text=Ol%C3%A1%20Izaias!%20Preciso%20de%20um%20sistema%20web%20sob%20medida." target="_blank" rel="noopener">Sistema</a>
+            <a class="intent-pill" href="https://wa.me/5511998110569?text=Ol%C3%A1%20Izaias!%20Quero%20automatizar%20processos%20do%20meu%20neg%C3%B3cio." target="_blank" rel="noopener">Automação</a>
+          </div>
+          <div class="hero-proof-grid">
+            <div class="proof-card"><strong>24h</strong><span>Resposta no mesmo dia útil</span></div>
+            <div class="proof-card"><strong>25+</strong><span>Projetos entregues</span></div>
+            <div class="proof-card"><strong>97-100</strong><span>PageSpeed real em cases</span></div>
+          </div>
+        </div>
+
+        <aside class="flow-lab reveal" aria-label="Fluxo visual de conversão">
+          <div class="lab-head">
+            <span class="lab-title">Sistema de aquisição digital</span>
+            <span class="lab-status">ativo 24/7</span>
+          </div>
+          <div class="automation-map">
+            <svg viewBox="0 0 520 410" preserveAspectRatio="none" aria-hidden="true">
+              <defs>
+                <linearGradient id="lineGradient" x1="0" x2="1">
+                  <stop stop-color="#38bdf8" />
+                  <stop offset="1" stop-color="#8b5cf6" />
+                </linearGradient>
+              </defs>
+              <path class="path" d="M130 96 C250 80 275 80 390 102" />
+              <path class="path" d="M390 138 C382 230 240 186 150 300" />
+              <path class="path" d="M180 316 C285 340 330 340 392 304" />
+            </svg>
+            <button class="node active" type="button" data-score="28" data-label="Visitante entendeu a oferta">
+              <span class="node-num">01</span><h3>Landing clara</h3><p>Proposta, prova e CTA acima da dobra.</p>
+            </button>
+            <button class="node" type="button" data-score="52" data-label="Contato segmentado por intenção">
+              <span class="node-num">02</span><h3>WhatsApp</h3><p>Mensagem muda para site, sistema ou automação.</p>
+            </button>
+            <button class="node" type="button" data-score="74" data-label="Processo vira sistema">
+              <span class="node-num">03</span><h3>CRM / painel</h3><p>Leads e tarefas organizados em fluxo real.</p>
+            </button>
+            <button class="node" type="button" data-score="91" data-label="Decisão baseada em dados">
+              <span class="node-num">04</span><h3>Analytics</h3><p>GTM, GA4 e eventos de conversão medidos.</p>
+            </button>
+            <div class="insight">
+              <strong id="flowScore">28%</strong>
+              <span id="flowLabel">Visitante entendeu a oferta</span>
+            </div>
+          </div>
+          <div class="lab-footer">
+            <div class="lab-mini"><b>SEO técnico</b>Base para Google entender o site.</div>
+            <div class="lab-mini"><b>Performance</b>Site rápido para não perder lead.</div>
+            <div class="lab-mini"><b>Automação</b>Menos tarefa manual no atendimento.</div>
+          </div>
+        </aside>
+      </div>
+    </section>
+
+    <div class="trust-strip" aria-hidden="true">
+      <div class="trust-track">
+        <span>Smart Fit</span><span>RoboZe</span><span>Amazônia Azul</span><span>Jéssica Lopes</span><span>Bruna Bessa</span>
+        <span>Vue.js</span><span>Nuxt.js</span><span>Node.js</span><span>Laravel</span><span>GTM + GA4</span>
+        <span>Smart Fit</span><span>RoboZe</span><span>Amazônia Azul</span><span>Jéssica Lopes</span><span>Bruna Bessa</span>
+      </div>
+    </div>
+
+    <section id="diagnostico">
+      <div class="container">
+        <div class="section-head reveal">
+          <div>
+            <p class="kicker">O problema que eu resolvo</p>
+            <h2 class="section-title">A maioria dos sites não falha por falta de visita. Falha por falta de direção.</h2>
+          </div>
+          <p class="section-copy">Quando o visitante não entende o valor, não confia na entrega ou não vê o próximo passo, ele fecha a aba. A página precisa trabalhar como vendedor, prova técnica e triagem ao mesmo tempo.</p>
+        </div>
+        <div class="problem-grid">
+          <article class="problem-card reveal">
+            <span>01</span>
+            <h3>Seu visitante não percebe urgência</h3>
+            <p>O texto fala de tecnologia, mas não mostra rapidamente o impacto no negócio: mais contatos, menos trabalho manual, mais controle.</p>
+          </article>
+          <article class="problem-card reveal">
+            <span>02</span>
+            <h3>Seu CTA não conversa com a intenção</h3>
+            <p>Quem quer site, sistema ou automação tem dores diferentes. O caminho de contato precisa refletir isso antes do WhatsApp abrir.</p>
+          </article>
+          <article class="problem-card reveal">
+            <span>03</span>
+            <h3>Prova aparece tarde demais</h3>
+            <p>Cases, métricas e depoimentos precisam entrar cedo para o lead sentir: “essa pessoa já resolveu algo parecido”.</p>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <section id="servicos">
+      <div class="container">
+        <div class="section-head reveal">
+          <div>
+            <p class="kicker">Escolha o resultado</p>
+            <h2 class="section-title">Três formas de transformar visita em oportunidade real.</h2>
+          </div>
+          <p class="section-copy">Os pacotes foram reescritos como solução de negócio, não como lista técnica. O lead entende o que ganha antes de perguntar preço.</p>
+        </div>
+        <div class="services-grid">
+          <article class="service-card reveal">
+            <span class="service-badge">Começa rápido</span>
+            <div class="service-icon">LP</div>
+            <h3>Site profissional que capta clientes</h3>
+            <div class="price"><small>a partir de</small><strong>R$ 450</strong></div>
+            <p>Landing page ou site institucional com SEO técnico, performance e CTAs planejados para WhatsApp.</p>
+            <ul class="service-list">
+              <li>Design responsivo mobile-first</li>
+              <li>SEO técnico, meta tags e Schema.org</li>
+              <li>WhatsApp com mensagem pré-preenchida</li>
+              <li>PageSpeed otimizado</li>
+              <li>1 mês de suporte pós-entrega</li>
+            </ul>
+            <a class="btn btn-soft" href="https://wa.me/5511998110569?text=Ol%C3%A1%20Izaias!%20Quero%20um%20or%C3%A7amento%20para%20site%20profissional." target="_blank" rel="noopener">Quero um site</a>
+          </article>
+
+          <article class="service-card featured reveal">
+            <span class="service-badge">Mais estratégico</span>
+            <div class="service-icon">SYS</div>
+            <h3>Sistema web sob medida</h3>
+            <div class="price"><small>investimento</small><strong>sob medida</strong></div>
+            <p>Aplicações web completas para digitalizar processos: dashboard, CRM simples, área administrativa ou painel interno.</p>
+            <ul class="service-list">
+              <li>Front-end em Vue.js, Nuxt.js e TypeScript</li>
+              <li>Back-end em Node.js, Express ou Laravel</li>
+              <li>Banco MySQL ou PostgreSQL</li>
+              <li>Autenticação, permissões e logs</li>
+              <li>Deploy, documentação e suporte</li>
+            </ul>
+            <a class="btn btn-primary" href="https://wa.me/5511998110569?text=Ol%C3%A1%20Izaias!%20Preciso%20de%20um%20sistema%20web%20sob%20medida.%20Quero%20conversar%20sobre%20escopo%20e%20prazo." target="_blank" rel="noopener">Solicitar diagnóstico</a>
+          </article>
+
+          <article class="service-card reveal">
+            <span class="service-badge">Ganha tempo</span>
+            <div class="service-icon">API</div>
+            <h3>Automação e consultoria técnica</h3>
+            <div class="price"><small>modelo</small><strong>hora ou pacote</strong></div>
+            <p>Integrações, scripts e fluxos para reduzir tarefas manuais entre planilhas, sistemas, WhatsApp, CRM e APIs.</p>
+            <ul class="service-list">
+              <li>Integrações entre APIs e ferramentas</li>
+              <li>Bots e scripts com Node.js + Puppeteer</li>
+              <li>Tracking com GTM e Google Analytics</li>
+              <li>Relatórios automáticos e dashboards</li>
+              <li>Consultoria para escolher a stack certa</li>
+            </ul>
+            <a class="btn btn-soft" href="https://wa.me/5511998110569?text=Ol%C3%A1%20Izaias!%20Quero%20automatizar%20processos%20e%20integrar%20ferramentas%20do%20meu%20neg%C3%B3cio." target="_blank" rel="noopener">Quero automatizar</a>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <section id="processo">
+      <div class="container">
+        <div class="section-head reveal">
+          <div>
+            <p class="kicker">Como eu trabalho</p>
+            <h2 class="section-title">Do diagnóstico ao deploy, com clareza de escopo.</h2>
+          </div>
+          <p class="section-copy">A página precisa passar confiança no processo. Isso reduz objeção, evita conversa perdida e aumenta chance de lead qualificado.</p>
+        </div>
+        <div class="process-wrap reveal">
+          <div class="process-line">
+            <article class="process-step reveal"><div class="step-num">01</div><h3>Diagnóstico</h3><p>Entendo objetivo, público, canais de aquisição e o que hoje impede a conversão.</p></article>
+            <article class="process-step reveal"><div class="step-num">02</div><h3>Arquitetura</h3><p>Defino páginas, CTAs, integrações, dados e prioridade técnica antes de desenvolver.</p></article>
+            <article class="process-step reveal"><div class="step-num">03</div><h3>Construção</h3><p>Implemento com performance, responsividade, SEO técnico e rastreamento de eventos.</p></article>
+            <article class="process-step reveal"><div class="step-num">04</div><h3>Entrega</h3><p>Publico, documento, configuro domínio/hospedagem e deixo o próximo passo claro.</p></article>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section id="cases">
+      <div class="container">
+        <div class="section-head reveal">
+          <div>
+            <p class="kicker">Prova real</p>
+            <h2 class="section-title">Projetos que mostram conversão, tecnologia e entrega.</h2>
+          </div>
+          <p class="section-copy">Seu visitante precisa ver rápido que você já trabalhou com sites reais, sistemas, automações, tracking e empresas com operação.</p>
+        </div>
+        <div class="case-grid">
+          <article class="case-card featured reveal">
+            <div class="case-media">
+              <video muted loop playsinline preload="none">
+                <source src="assets/videos/video-lp-jessica.webm" type="video/webm">
+              </video>
+            </div>
+            <div class="case-body">
+              <div class="tags"><span class="tag">Site multi-página</span><span class="tag">Blog</span><span class="tag">SEO</span><span class="tag">WhatsApp CTA</span></div>
+              <h3>Psicóloga Jéssica Lopes - site de captação além das indicações</h3>
+              <p>Home de conversão, rotas internas por tema, blog com artigos, internal linking, FAQ de objeções e integração direta com WhatsApp.</p>
+              <div class="case-metrics"><span><strong>97</strong>Performance desktop</span><span><strong>100</strong>SEO + boas práticas</span><span><strong>GTM</strong>Cliques rastreados</span></div>
+              <div class="case-links"><a href="cases/jessica-lopes/">Ver case completo</a><a href="https://www.ansiedadepsicologa.com.br" target="_blank" rel="noopener">Site ao vivo</a></div>
+            </div>
+          </article>
+
+          <article class="case-card reveal">
+            <div class="case-media">
+              <video muted loop playsinline preload="none">
+                <source src="assets/videos/video-lp-bruna.webm" type="video/webm">
+              </video>
+            </div>
+            <div class="case-body">
+              <div class="tags"><span class="tag">Mobile-first</span><span class="tag">Blog</span><span class="tag">Mapa</span></div>
+              <h3>Bruna Bessa - presença digital com múltiplos pontos de conversão</h3>
+              <p>Site profissional para psicóloga infantojuvenil com rotas internas, blog, mapa do consultório, formulário e WhatsApp.</p>
+              <div class="case-metrics"><span><strong>100</strong>Performance mobile</span><span><strong>100</strong>SEO</span><span><strong>3+</strong>CTAs por página</span></div>
+              <div class="case-links"><a href="cases/bruna-bessa/">Ver case</a><a href="https://www.brubspsi.com.br" target="_blank" rel="noopener">Site ao vivo</a></div>
+            </div>
+          </article>
+
+          <article class="case-card reveal">
+            <div class="case-media"><div class="case-placeholder">RZ</div></div>
+            <div class="case-body">
+              <div class="tags"><span class="tag">Node.js</span><span class="tag">Puppeteer</span><span class="tag">LinkedIn API</span></div>
+              <h3>RoboZe - sistema de captação de leads</h3>
+              <p>Automação com agendamento de mensagens, integração com LinkedIn API, campanhas, limites e dashboard de analytics.</p>
+              <div class="case-metrics"><span><strong>Dev</strong>Principal</span><span><strong>API</strong>LinkedIn</span><span><strong>Churn</strong>Correções críticas</span></div>
+              <div class="case-links"><span>Projeto confidencial</span></div>
+            </div>
+          </article>
+
+          <article class="case-card reveal">
+            <div class="case-media"><div class="case-placeholder">SF</div></div>
+            <div class="case-body">
+              <div class="tags"><span class="tag">Vue.js</span><span class="tag">GTM/GA</span><span class="tag">AWS S3</span></div>
+              <h3>Smart Fit - landing pages em produção contínua</h3>
+              <p>Desenvolvimento e manutenção de LPs responsivas, integração de APIs, validações de formulário, tracking e deploy em AWS S3.</p>
+              <div class="case-metrics"><span><strong>LPs</strong>Responsivas</span><span><strong>GTM</strong>Eventos</span><span><strong>AWS</strong>Deploy</span></div>
+              <div class="case-links"><span>Via Wv_todoz</span></div>
+            </div>
+          </article>
+
+          <article class="case-card reveal">
+            <div class="case-media"><div class="case-placeholder">AM</div></div>
+            <div class="case-body">
+              <div class="tags"><span class="tag">Nuxt.js</span><span class="tag">Laravel</span><span class="tag">PostgreSQL</span></div>
+              <h3>AdManager - modernização de sistema legado</h3>
+              <p>Migração de Codeigniter + MySQL para Laravel + PostgreSQL, com Nuxt.js, Vue.js, TypeScript, CRUDs e APIs.</p>
+              <div class="case-metrics"><span><strong>Stack</strong>Modernizada</span><span><strong>CRUD</strong>Completo</span><span><strong>APIs</strong>Integradas</span></div>
+              <div class="case-links"><span>Projeto confidencial</span></div>
+            </div>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <section id="simulador">
+      <div class="container roi">
+        <div class="roi-panel reveal">
+          <p class="kicker">Simulador de projeto</p>
+          <h2 class="section-title">Marque o que você precisa e veja a complexidade subir.</h2>
+          <p class="section-copy">Esse bloco transforma curiosidade em briefing. No final, o lead pode mandar o escopo direto pelo WhatsApp.</p>
+          <div class="options">
+            <button class="chip active" type="button" data-impact="20" data-name="Site profissional">Site</button>
+            <button class="chip" type="button" data-impact="25" data-name="Blog e SEO">Blog/SEO</button>
+            <button class="chip" type="button" data-impact="30" data-name="CRM ou painel">CRM</button>
+            <button class="chip" type="button" data-impact="35" data-name="Integração com API">API</button>
+            <button class="chip" type="button" data-impact="28" data-name="Automação de processos">Automação</button>
+            <button class="chip" type="button" data-impact="22" data-name="Tracking GTM/GA4">Tracking</button>
+          </div>
+        </div>
+        <div class="roi-panel reveal">
+          <div class="score" id="score">20</div>
+          <p class="section-copy">Complexidade estimada do projeto</p>
+          <div class="bars">
+            <div class="bar-row"><span><b>Potencial de conversão</b><b id="conversion">34%</b></span><div class="bar"><i id="bar1" style="--w: 34%;"></i></div></div>
+            <div class="bar-row"><span><b>Nível de automação</b><b id="automation">20%</b></span><div class="bar"><i id="bar2" style="--w: 20%;"></i></div></div>
+            <div class="bar-row"><span><b>Valor percebido</b><b id="value">46%</b></span><div class="bar"><i id="bar3" style="--w: 46%;"></i></div></div>
+          </div>
+          <div class="roi-message" id="roiMessage">Projeto inicial: site profissional para captar contatos com clareza.</div>
+          <a class="btn btn-wa" id="simulatorWa" href="https://wa.me/5511998110569" target="_blank" rel="noopener">Enviar briefing pelo WhatsApp</a>
+        </div>
+      </div>
+    </section>
+
+    <section id="depoimentos">
+      <div class="container">
+        <div class="section-head reveal">
+          <div>
+            <p class="kicker">Depoimentos e métricas</p>
+            <h2 class="section-title">Não é promessa abstrata. É feedback real de entrega.</h2>
+          </div>
+          <p class="section-copy">Combinar fala do cliente com métrica técnica aumenta confiança e reduz o medo de contratar.</p>
+        </div>
+        <div class="testimonials">
+          <article class="testimonial-card reveal">
+            <div class="testimonial-top">WhatsApp - feedback real</div>
+            <blockquote>“Fui ler o site com mais calma e eu amei! Ficou muito legal, você fez um ótimo trabalho!”</blockquote>
+            <p class="testimonial-author">Jéssica Lopes - Psicóloga</p>
+            <img src="assets/img/elogio-jessica-628w.webp" alt="Elogio da Jéssica Lopes no WhatsApp" loading="lazy" width="628" height="127" />
+          </article>
+          <article class="testimonial-card reveal">
+            <div class="testimonial-top">WhatsApp - feedback real</div>
+            <blockquote>“Ficou lindo! Eu amei.”</blockquote>
+            <p class="testimonial-author">Bruna Bessa - Psicóloga infantojuvenil</p>
+            <img src="assets/img/elogio-bruna-628w.webp" alt="Elogio da Bruna Bessa no WhatsApp" loading="lazy" width="628" height="127" />
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <section id="stack">
+      <div class="container">
+        <div class="section-head reveal">
+          <div>
+            <p class="kicker">Stack e confiança técnica</p>
+            <h2 class="section-title">Tecnologia escolhida pelo problema, não por moda.</h2>
+          </div>
+          <p class="section-copy">Você vende melhor quando mostra que domina front, back, banco, deploy e tracking. Isso diferencia você de quem só monta template.</p>
+        </div>
+        <div class="stack-grid">
+          <article class="stack-card reveal"><h3>Frontend</h3><div class="pill-list"><span class="pill">JavaScript</span><span class="pill">TypeScript</span><span class="pill">Vue.js</span><span class="pill">Nuxt.js</span><span class="pill">HTML5</span><span class="pill">CSS3</span></div></article>
+          <article class="stack-card reveal"><h3>Backend e dados</h3><div class="pill-list"><span class="pill">Node.js</span><span class="pill">Express</span><span class="pill">PHP</span><span class="pill">Laravel</span><span class="pill">MySQL</span><span class="pill">PostgreSQL</span></div></article>
+          <article class="stack-card reveal"><h3>Growth e operação</h3><div class="pill-list"><span class="pill">GTM</span><span class="pill">Google Analytics</span><span class="pill">AWS S3</span><span class="pill">Docker</span><span class="pill">SEO On-page</span><span class="pill">WhatsApp API</span></div></article>
+        </div>
+      </div>
+    </section>
+
+    <section id="blog">
+      <div class="container">
+        <div class="section-head reveal">
+          <div>
+            <p class="kicker">Autoridade que educa o lead</p>
+            <h2 class="section-title">Seu blog já vende confiança. Agora ele entra como prova estratégica.</h2>
+          </div>
+          <p class="section-copy">Artigos de preço, escolha de desenvolvedor, sistema sob medida e GTM ajudam a atrair leads conscientes e menos sensíveis a preço.</p>
+        </div>
+        <div class="blog-grid">
+          <a class="blog-card reveal" href="blog/quanto-custa-site-sao-paulo-2026/"><small>Preço real</small><h3>Quanto custa um site em São Paulo em 2026?</h3><p>Faixas reais para landing, institucional, multi-página e sistema web.</p><span>Ler artigo</span></a>
+          <a class="blog-card reveal" href="blog/sistema-sob-medida-quando-vale-pena/"><small>Sistemas</small><h3>O que é sistema sob medida e quando vale a pena</h3><p>Ajuda o lead a entender quando site já não resolve o processo.</p><span>Ler artigo</span></a>
+          <a class="blog-card reveal" href="blog/gtm-google-tag-manager-pme/"><small>Tracking</small><h3>Como o GTM ajuda pequenos negócios a vender mais</h3><p>Mostra domínio de medição, evento, funil e decisão baseada em dados.</p><span>Ler artigo</span></a>
+        </div>
+      </div>
+    </section>
+
+    <section id="faq">
+      <div class="container">
+        <div class="section-head reveal">
+          <div>
+            <p class="kicker">Objeções antes do contato</p>
+            <h2 class="section-title">Respostas diretas para o lead decidir mais rápido.</h2>
+          </div>
+          <p class="section-copy">FAQ perto do final evita que dúvidas comuns virem abandono da página.</p>
+        </div>
+        <div class="faq-list reveal">
+          <details class="faq-item" open><summary>Quanto tempo leva para entregar?</summary><p>Landing pages costumam sair em 5 a 10 dias úteis. Sites institucionais com várias páginas, de 2 a 4 semanas. Sistemas sob medida começam em 4 semanas, com cronograma definido no orçamento.</p></details>
+          <details class="faq-item"><summary>Quanto custa contratar você?</summary><p>Depende do escopo, prazo e funcionalidades. Landing pages partem de R$ 450; sistemas e automações são orçados sob medida. A conversa inicial é gratuita.</p></details>
+          <details class="faq-item"><summary>Meu site vai aparecer no Google?</summary><p>Entrego SEO técnico: meta tags, Schema.org, sitemap, performance e estrutura. Posição no Google depende também de concorrência, conteúdo contínuo e presença fora do site.</p></details>
+          <details class="faq-item"><summary>De quem é o código depois?</summary><p>O código é seu. Ao final, entrego o repositório com documentação necessária para continuidade, sem dependência forçada.</p></details>
+          <details class="faq-item"><summary>Você cuida de hospedagem e domínio?</summary><p>Sim. Posso configurar hospedagem, Vercel, AWS, Hostinger ou outro provedor, e orientar o domínio em seu nome.</p></details>
+          <details class="faq-item"><summary>Tem contrato e proposta formal?</summary><p>Sim. Todo projeto começa com proposta por escrito, escopo, prazos, valores e condições de pagamento bem definidos.</p></details>
+        </div>
+      </div>
+    </section>
+
+    <section id="contato">
+      <div class="container">
+        <div class="final-cta reveal">
+          <p class="kicker">Diagnóstico gratuito</p>
+          <h2>Vamos descobrir por que suas visitas não viram leads?</h2>
+          <p>Me conte o que você vende, qual canal recebe mais visitas e o que quer construir. Eu respondo com um caminho claro: site, sistema, automação ou uma combinação dos três.</p>
+          <div class="hero-actions" style="justify-content:center">
+            <a class="btn btn-wa" href="https://wa.me/5511998110569?text=Ol%C3%A1%20Izaias!%20Quero%20um%20diagn%C3%B3stico%20gratuito%20para%20entender%20como%20converter%20mais%20visitas%20em%20leads." target="_blank" rel="noopener">Chamar no WhatsApp agora</a>
+            <a class="btn btn-soft" href="https://calendar.app.google/Ng7huMLSD2pT2Gv8A" target="_blank" rel="noopener">Agendar 30 min grátis</a>
+          </div>
+
+          <form class="lead-form" id="leadForm">
+            <label>Nome<input type="text" name="name" placeholder="Como te chamo?" autocomplete="name" required /></label>
+            <label>Email<input type="email" name="email" placeholder="seu@email.com" autocomplete="email" required /></label>
+            <label>Tipo de projeto
+              <select name="type">
+                <option>Site profissional</option>
+                <option>Sistema web sob medida</option>
+                <option>Automação / integração</option>
+                <option>Ainda não sei</option>
+              </select>
+            </label>
+            <label>Orçamento estimado
+              <select name="budget">
+                <option>Quero entender faixas</option>
+                <option>Até R$ 1.500</option>
+                <option>R$ 1.500 a R$ 5.000</option>
+                <option>R$ 5.000+</option>
+                <option>Sob medida</option>
+              </select>
+            </label>
+            <label class="full">Mensagem<textarea name="message" placeholder="Ex.: recebo visitas no site, mas poucos contatos chegam no WhatsApp..." required></textarea></label>
+            <button class="btn btn-primary full" type="submit">Enviar briefing e abrir WhatsApp</button>
+            <p class="form-status" id="formStatus" aria-live="polite"></p>
+          </form>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    <div class="container footer-grid">
+      <p>Izaias Bessa - Desenvolvedor Fullstack em São Paulo.</p>
+      <p><a href="mailto:izaiasr232@gmail.com">izaiasr232@gmail.com</a> · <a href="https://github.com/izaiasramos" target="_blank" rel="noopener">GitHub</a> · <a href="https://www.linkedin.com/in/izaias-ramosdesenvolvedor" target="_blank" rel="noopener">LinkedIn</a></p>
+    </div>
+  </footer>
+
+  <a class="floating-wa" href="https://wa.me/5511998110569?text=Ol%C3%A1%20Izaias!%20Vim%20pelo%20seu%20portf%C3%B3lio%20e%20quero%20conversar%20sobre%20um%20projeto." target="_blank" rel="noopener">WhatsApp</a>
+
+  <script>
+    const WA_PHONE = '5511998110569';
+
+    function waUrl(message) {
+      return `https://wa.me/${WA_PHONE}?text=${encodeURIComponent(message)}`;
+    }
+
+    document.addEventListener('mousemove', (event) => {
+      document.body.style.setProperty('--cursor-x', `${event.clientX}px`);
+      document.body.style.setProperty('--cursor-y', `${event.clientY}px`);
+    }, { passive: true });
+
+    const nodes = document.querySelectorAll('.node');
+    const flowScore = document.getElementById('flowScore');
+    const flowLabel = document.getElementById('flowLabel');
+    nodes.forEach((node) => {
+      node.addEventListener('click', () => {
+        nodes.forEach((item) => item.classList.remove('active'));
+        node.classList.add('active');
+        flowScore.textContent = `${node.dataset.score}%`;
+        flowLabel.textContent = node.dataset.label;
+      });
+    });
+
+    document.querySelectorAll('.problem-card, .service-card, .case-card').forEach((card) => {
+      card.addEventListener('mousemove', (event) => {
+        const rect = card.getBoundingClientRect();
+        card.style.setProperty('--mx', `${event.clientX - rect.left}px`);
+        card.style.setProperty('--my', `${event.clientY - rect.top}px`);
+      });
+    });
+
+    const chips = document.querySelectorAll('.chip');
+    const score = document.getElementById('score');
+    const conversion = document.getElementById('conversion');
+    const automation = document.getElementById('automation');
+    const value = document.getElementById('value');
+    const bar1 = document.getElementById('bar1');
+    const bar2 = document.getElementById('bar2');
+    const bar3 = document.getElementById('bar3');
+    const roiMessage = document.getElementById('roiMessage');
+    const simulatorWa = document.getElementById('simulatorWa');
+
+    function selectedNames() {
+      return [...chips].filter((chip) => chip.classList.contains('active')).map((chip) => chip.dataset.name);
+    }
+
+    function updateScore() {
+      const active = [...chips].filter((chip) => chip.classList.contains('active'));
+      const total = active.reduce((sum, chip) => sum + Number(chip.dataset.impact), 0);
+      const normalized = Math.max(Math.min(total, 100), active.length ? 1 : 0);
+      score.textContent = normalized;
+      const conversionValue = Math.min(28 + normalized * .7, 100).toFixed(0);
+      const automationValue = Math.min(12 + normalized * .9, 100).toFixed(0);
+      const perceivedValue = Math.min(38 + normalized * .62, 100).toFixed(0);
+      conversion.textContent = `${conversionValue}%`;
+      automation.textContent = `${automationValue}%`;
+      value.textContent = `${perceivedValue}%`;
+      bar1.style.setProperty('--w', `${conversionValue}%`);
+      bar2.style.setProperty('--w', `${automationValue}%`);
+      bar3.style.setProperty('--w', `${perceivedValue}%`);
+      const names = selectedNames();
+      const text = names.length ? names.join(', ') : 'ainda não selecionei o escopo';
+      roiMessage.textContent = names.length
+        ? `Escopo selecionado: ${text}. Quanto mais integrações, maior a necessidade de planejamento técnico.`
+        : 'Selecione uma ou mais opções para montar um briefing rápido.';
+      simulatorWa.href = waUrl(`Olá Izaias! Usei o simulador do seu portfólio e preciso de: ${text}. Quero entender prazo e investimento.`);
+    }
+
+    chips.forEach((chip) => {
+      chip.addEventListener('click', () => {
+        chip.classList.toggle('active');
+        updateScore();
+      });
+    });
+    updateScore();
+
+    const leadForm = document.getElementById('leadForm');
+    const formStatus = document.getElementById('formStatus');
+    leadForm.addEventListener('submit', (event) => {
+      event.preventDefault();
+      const data = new FormData(leadForm);
+      const message = [
+        'Olá Izaias! Quero um diagnóstico para converter mais visitas em leads.',
+        `Nome: ${data.get('name')}`,
+        `Email: ${data.get('email')}`,
+        `Tipo de projeto: ${data.get('type')}`,
+        `Orçamento estimado: ${data.get('budget')}`,
+        `Mensagem: ${data.get('message')}`
+      ].join('\n');
+      formStatus.textContent = 'Abrindo WhatsApp com seu briefing...';
+      window.open(waUrl(message), '_blank', 'noopener');
+    });
+
+    const observer = new IntersectionObserver((entries) => {
+      entries.forEach((entry) => {
+        if (entry.isIntersecting) {
+          entry.target.classList.add('visible');
+          if (entry.target.tagName === 'VIDEO') entry.target.play().catch(() => {});
+        } else if (entry.target.tagName === 'VIDEO') {
+          entry.target.pause();
+        }
+      });
+    }, { threshold: 0.14 });
+
+    document.querySelectorAll('.reveal, video').forEach((el) => observer.observe(el));
+  </script>
+</body>
+</html>

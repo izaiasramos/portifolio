@@ -2,7 +2,7 @@
 (function () {
   const WA_PHONE = '5511998110569';
   const WA_MESSAGES = {
-    site: 'Olá Izaias! Quero um site ou landing page profissional (a partir de R$ 450). Vim pelo portfólio e gostaria de um orçamento.',
+    site: 'Olá! Quero uma landing page ou um site profissional com a Izaias Bessa Dev. Vi que a landing page essencial parte de R$ 450 e quero entender o que está incluído no meu orçamento.',
     sistema: 'Olá Izaias! Preciso de um sistema web sob medida (dashboard, CRM ou painel). Vim pelo portfólio e quero conversar sobre escopo e prazo.',
     automacao: 'Olá Izaias! Tenho interesse em automação ou consultoria técnica (APIs, integrações, GTM). Vim pelo portfólio.',
     geral: 'Olá Izaias! Vim pelo seu portfólio e gostaria de conversar sobre um projeto.',
@@ -44,6 +44,21 @@
   const floatingWa = document.getElementById('floatingWa');
   const floatingToggle = document.getElementById('floatingWaToggle');
   const floatingMenu = document.getElementById('floatingWaMenu');
+  const heroCta = document.querySelector('#hero .hero-actions');
+  if (floatingWa && floatingWa.classList.contains('is-hidden')) {
+    if (heroCta && 'IntersectionObserver' in window) {
+      new IntersectionObserver(function (entries) {
+        const heroVisible = entries[0].isIntersecting;
+        floatingWa.classList.toggle('is-hidden', heroVisible);
+        if (heroVisible && floatingMenu) {
+          floatingMenu.hidden = true;
+          if (floatingToggle) floatingToggle.setAttribute('aria-expanded', 'false');
+        }
+      }).observe(heroCta);
+    } else {
+      floatingWa.classList.remove('is-hidden');
+    }
+  }
   if (floatingToggle && floatingMenu) {
     floatingToggle.addEventListener('click', function (e) {
       e.stopPropagation();
@@ -66,10 +81,19 @@
 })();
 
 // Scroll reveal
-const observer = new IntersectionObserver((entries) => {
-  entries.forEach(e => { if (e.isIntersecting) e.target.classList.add('visible'); });
-}, { threshold: 0.1 });
-document.querySelectorAll('.reveal').forEach(el => observer.observe(el));
+const revealElements = document.querySelectorAll('.reveal');
+if ('IntersectionObserver' in window) {
+  const observer = new IntersectionObserver((entries) => {
+    entries.forEach(e => {
+      if (!e.isIntersecting) return;
+      e.target.classList.add('visible');
+      observer.unobserve(e.target);
+    });
+  }, { threshold: 0.1 });
+  revealElements.forEach(el => observer.observe(el));
+} else {
+  revealElements.forEach(el => el.classList.add('visible'));
+}
 
 // Scroll progress + nav state + scroll-to-top (single rAF loop)
 (function () {
@@ -135,24 +159,104 @@ document.querySelectorAll('.reveal').forEach(el => observer.observe(el));
   document.querySelectorAll('.count-up').forEach(el => countObserver.observe(el));
 })();
 
-// Lazy play/pause de vídeos — só toca quando o card está visível na tela
-const videoObserver = new IntersectionObserver((entries) => {
-  entries.forEach(e => {
-    const video = e.target;
-    if (e.isIntersecting) {
-      video.play();
-    } else {
-      video.pause();
+// Spotlight nos cards — só desktop com mouse fino
+(function () {
+  if (!window.matchMedia('(hover: hover) and (pointer: fine)').matches) return;
+  if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+
+  const cards = document.querySelectorAll(
+    '.project-card, #projects .case-card, .service-card, .testimonial-card, .trust-client-card, .stat-card, .trust-li-card'
+  );
+  if (!cards.length) return;
+
+  cards.forEach(function (card) { card.classList.add('card-spotlight'); });
+
+  let active = null;
+  let activeRect = null;
+  let raf = null;
+
+  function paint(event) {
+    raf = null;
+    if (!active || !activeRect) return;
+    active.style.setProperty('--spot-x', (event.clientX - activeRect.left) + 'px');
+    active.style.setProperty('--spot-y', (event.clientY - activeRect.top) + 'px');
+    if (active.matches('#projects .case-card')) {
+      const normalizedX = (event.clientX - activeRect.left) / activeRect.width - 0.5;
+      const normalizedY = (event.clientY - activeRect.top) / activeRect.height - 0.5;
+      active.style.setProperty('--tilt-x', `${(-normalizedY * 5).toFixed(2)}deg`);
+      active.style.setProperty('--tilt-y', `${(normalizedX * 5).toFixed(2)}deg`);
+    }
+  }
+
+  function onPointerMove(event) {
+    if (raf) cancelAnimationFrame(raf);
+    raf = requestAnimationFrame(function () { paint(event); });
+  }
+
+  cards.forEach(function (card) {
+    card.addEventListener('pointerenter', function () {
+      active = card;
+      activeRect = card.getBoundingClientRect();
+      if (card.matches('#projects .case-card')) card.classList.add('is-tilting');
+      card.addEventListener('pointermove', onPointerMove, { passive: true });
+    });
+    card.addEventListener('pointerleave', function () {
+      card.removeEventListener('pointermove', onPointerMove);
+      if (card.matches('#projects .case-card')) {
+        card.classList.remove('is-tilting');
+        card.style.removeProperty('--tilt-x');
+        card.style.removeProperty('--tilt-y');
+      }
+      if (raf) cancelAnimationFrame(raf);
+      raf = null;
+      if (active === card) {
+        active = null;
+        activeRect = null;
+      }
+    });
+  });
+})();
+
+// Lazy play/pause de vídeos — toca somente o vídeo mais visível e pausa em aba oculta
+const projectVideos = Array.from(document.querySelectorAll('.project-video'));
+const visibleVideos = new Map();
+
+function syncProjectVideos() {
+  if (document.hidden || navigator.connection?.saveData) {
+    projectVideos.forEach(video => video.pause());
+    return;
+  }
+  let selected = null;
+  let bestRatio = 0;
+  visibleVideos.forEach((ratio, video) => {
+    if (ratio > bestRatio) {
+      selected = video;
+      bestRatio = ratio;
     }
   });
-}, { threshold: 0.25 });
-document.querySelectorAll('.project-video').forEach(v => videoObserver.observe(v));
+  projectVideos.forEach(video => {
+    if (video === selected) video.play().catch(() => {});
+    else video.pause();
+  });
+}
+
+if (projectVideos.length && 'IntersectionObserver' in window) {
+  const videoObserver = new IntersectionObserver((entries) => {
+    entries.forEach(entry => {
+      if (entry.isIntersecting) visibleVideos.set(entry.target, entry.intersectionRatio);
+      else visibleVideos.delete(entry.target);
+    });
+    syncProjectVideos();
+  }, { threshold: [0, 0.25, 0.5, 0.75] });
+  projectVideos.forEach(video => videoObserver.observe(video));
+  document.addEventListener('visibilitychange', syncProjectVideos);
+}
 
 // Mobile menu
 const hamburger = document.getElementById('navHamburger');
 const mobileNav = document.getElementById('mobileNav');
 if (hamburger && mobileNav) {
-  function setMobileNavOpen(isOpen) {
+  function setMobileNavOpen(isOpen, restoreFocus = false) {
     mobileNav.classList.toggle('open', isOpen);
     hamburger.classList.toggle('open', isOpen);
     hamburger.setAttribute('aria-expanded', String(isOpen));
@@ -160,9 +264,12 @@ if (hamburger && mobileNav) {
     if (isOpen) {
       mobileNav.removeAttribute('aria-hidden');
       mobileNav.removeAttribute('inert');
+      const firstLink = mobileNav.querySelector('a');
+      if (firstLink) window.requestAnimationFrame(() => firstLink.focus());
     } else {
       mobileNav.setAttribute('aria-hidden', 'true');
       mobileNav.setAttribute('inert', '');
+      if (restoreFocus) hamburger.focus();
     }
   }
 
@@ -179,12 +286,16 @@ if (hamburger && mobileNav) {
       setMobileNavOpen(false);
     }
   });
+  document.addEventListener('keydown', function (e) {
+    if (e.key !== 'Escape' || !mobileNav.classList.contains('open')) return;
+    setMobileNavOpen(false, true);
+  });
 }
 
 // Active nav link
 const sections = document.querySelectorAll('section[id]');
 const navAnchors = document.querySelectorAll('.nav-links a[href^="#"]');
-if (sections.length && navAnchors.length) {
+if (sections.length && navAnchors.length && 'IntersectionObserver' in window) {
   const navObserver = new IntersectionObserver((entries) => {
     entries.forEach(e => {
       if (e.isIntersecting) {
@@ -197,9 +308,9 @@ if (sections.length && navAnchors.length) {
   sections.forEach(s => navObserver.observe(s));
 }
 
-// Form — persiste via Vercel API, dispara eventos GTM, depois redireciona p/ WhatsApp
+// Form — persiste via Vercel API, dispara eventos GTM, abre WhatsApp no clique (evita bloqueio de pop-up)
 document.querySelectorAll('.contact-form').forEach(function (form) {
-  form.addEventListener('submit', async function (e) {
+  form.addEventListener('submit', function (e) {
     e.preventDefault();
     const name     = form.querySelector('[name="name"]')?.value.trim() || '';
     const email    = form.querySelector('[name="email"]')?.value.trim() || '';
@@ -219,41 +330,91 @@ document.querySelectorAll('.contact-form').forEach(function (form) {
     };
     if (!subject && projectType) subject = typeLabels[projectType] || projectType;
 
+    const intent = projectType || (typeof detectWaIntent === 'function' ? detectWaIntent(subject, msg) : 'geral');
+    const opener = typeof getWaMessage === 'function' ? getWaMessage(intent) : 'Olá Izaias! Vim pelo seu portfólio.';
+    const text = `${opener}\n\nNome: ${name}\nEmail: ${email}\nAssunto: ${subject}\n\n${msg}`;
+    const waUrl = `https://wa.me/5511998110569?text=${encodeURIComponent(text)}`;
+
     btn.disabled = true;
+    const feedback = status.closest('[data-form-feedback]');
+    if (feedback) feedback.classList.remove('is-success');
     status.textContent = 'Enviando...';
     status.style.color = 'var(--muted)';
 
-    try {
-      await fetch('https://portifolio-api-iota.vercel.app/api/contact', {
-        method: 'POST',
-        headers: { 'Content-Type': 'application/json' },
-        body: JSON.stringify({ name, email, subject, message: msg, honeypot }),
-      });
-    } catch (_) {
-      // falha silenciosa — WhatsApp garante o contato de qualquer forma
+    // Abrir no mesmo tick do clique — pop-up blockers permitem isso
+    const waWin = window.open(waUrl, '_blank', 'noopener,noreferrer');
+
+    if (waWin) {
+      status.textContent = 'WhatsApp aberto em nova aba. Salvando seu contato...';
+    } else {
+      status.textContent = '';
+      status.appendChild(document.createTextNode('Preparando seu contato. '));
+      const fallback = document.createElement('a');
+      fallback.href = waUrl;
+      fallback.target = '_blank';
+      fallback.rel = 'noopener noreferrer';
+      fallback.className = 'form-status-link';
+      fallback.textContent = 'Clique aqui para abrir o WhatsApp';
+      status.appendChild(fallback);
     }
+    status.style.color = 'var(--muted)';
 
-    const intent = projectType || (typeof detectWaIntent === 'function' ? detectWaIntent(subject, msg) : 'geral');
+    fetch('https://portifolio-api-iota.vercel.app/api/contact', {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify({ name, email, subject, message: msg, honeypot }),
+    }).then(function (response) {
+      if (!response.ok) throw new Error('Falha ao salvar contato');
 
-    window.dataLayer = window.dataLayer || [];
-    window.dataLayer.push({
-      event: 'contact_form_submitted_to_whatsapp',
-      event_name: 'contact_form_submitted_to_whatsapp',
-      'data-section': section,
-      'data-button': buttonId,
-      landing_page: window.location.pathname || '/',
-      wa_intent: intent
-    });
+      window.dataLayer = window.dataLayer || [];
+      window.dataLayer.push({
+        event: 'contact_form_submitted_to_whatsapp',
+        event_name: 'contact_form_submitted_to_whatsapp',
+        'data-section': section,
+        'data-button': buttonId,
+        landing_page: window.location.pathname || '/',
+        wa_intent: intent
+      });
 
-    status.textContent = '✓ Mensagem registrada! Abrindo WhatsApp em instantes...';
-    status.style.color = '#5eead4';
-
-    const opener = typeof getWaMessage === 'function' ? getWaMessage(intent) : 'Olá Izaias! Vim pelo seu portfólio.';
-    const text = `${opener}\n\nNome: ${name}\nEmail: ${email}\nAssunto: ${subject}\n\n${msg}`;
-    setTimeout(function () {
-      window.open(`https://wa.me/5511998110569?text=${encodeURIComponent(text)}`, '_blank');
+      if (waWin) {
+        status.textContent = '✓ Contato salvo! WhatsApp aberto em nova aba.';
+      } else {
+        status.textContent = '';
+        status.appendChild(document.createTextNode('✓ Contato salvo! '));
+        const fallback = document.createElement('a');
+        fallback.href = waUrl;
+        fallback.target = '_blank';
+        fallback.rel = 'noopener noreferrer';
+        fallback.className = 'form-status-link';
+        fallback.textContent = 'Abrir o WhatsApp';
+        status.appendChild(fallback);
+      }
+      status.style.color = '#5eead4';
+      if (feedback) {
+        feedback.classList.remove('is-success');
+        void feedback.offsetWidth;
+        feedback.classList.add('is-success');
+      }
+    }).catch(function () {
+      status.textContent = '';
+      status.appendChild(document.createTextNode(
+        waWin
+          ? 'WhatsApp aberto, mas não consegui salvar seu contato. '
+          : 'Não consegui salvar seu contato. '
+      ));
+      if (!waWin) {
+        const fallback = document.createElement('a');
+        fallback.href = waUrl;
+        fallback.target = '_blank';
+        fallback.rel = 'noopener noreferrer';
+        fallback.className = 'form-status-link';
+        fallback.textContent = 'Abrir o WhatsApp mesmo assim';
+        status.appendChild(fallback);
+      }
+      status.style.color = '#fbbf24';
+    }).finally(function () {
       btn.disabled = false;
-    }, 2000);
+    });
   });
 });
 

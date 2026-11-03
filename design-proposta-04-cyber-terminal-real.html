@@ -1,0 +1,398 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Proposta 04 - Cyber Terminal Real | Izaias Bessa</title>
+  <meta name="robots" content="noindex, nofollow" />
+  <link rel="icon" type="image/svg+xml" href="assets/favicon.svg" />
+  <link rel="stylesheet" href="assets/css/fonts-inter.css" />
+  <link rel="stylesheet" href="assets/css/fonts-fira.css" />
+  <style>
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+    :root {
+      --bg: #020403;
+      --panel: rgba(5, 18, 12, .82);
+      --panel-2: rgba(8, 28, 18, .7);
+      --line: rgba(66, 255, 137, .2);
+      --line-hot: rgba(66, 255, 137, .55);
+      --ink: #d9ffe8;
+      --muted: #79a58c;
+      --green: #42ff89;
+      --amber: #ffcc66;
+      --red: #ff5c7a;
+      --cyan: #69e8ff;
+      --shadow: 0 0 60px rgba(66, 255, 137, .12);
+    }
+    html { scroll-behavior: smooth; }
+    body {
+      min-height: 100vh;
+      background:
+        radial-gradient(circle at 72% 12%, rgba(66, 255, 137, .12), transparent 30%),
+        radial-gradient(circle at 18% 80%, rgba(255, 204, 102, .08), transparent 34%),
+        var(--bg);
+      color: var(--ink);
+      font-family: Inter, system-ui, sans-serif;
+      line-height: 1.6;
+      overflow-x: hidden;
+    }
+    body::before {
+      content: "";
+      position: fixed;
+      inset: 0;
+      z-index: -2;
+      background-image:
+        linear-gradient(rgba(66,255,137,.055) 1px, transparent 1px),
+        linear-gradient(90deg, rgba(66,255,137,.055) 1px, transparent 1px);
+      background-size: 42px 42px;
+      mask-image: linear-gradient(to bottom, #000 0 72%, transparent);
+    }
+    body.dev-mode::after {
+      content: "";
+      position: fixed;
+      inset: 0;
+      z-index: 50;
+      pointer-events: none;
+      background: repeating-linear-gradient(0deg, rgba(66,255,137,.08), rgba(66,255,137,.08) 1px, transparent 1px, transparent 5px);
+      mix-blend-mode: screen;
+      opacity: .42;
+      animation: scan 9s linear infinite;
+    }
+    a { color: inherit; }
+    .mono { font-family: "Fira Code", ui-monospace, SFMono-Regular, Menlo, monospace; }
+    .container { width: min(1200px, calc(100% - 36px)); margin: 0 auto; }
+    .terminal-frame {
+      min-height: calc(100vh - 28px);
+      margin: 14px;
+      border: 1px solid var(--line);
+      border-radius: 24px;
+      background: rgba(0, 0, 0, .34);
+      box-shadow: var(--shadow), inset 0 0 0 1px rgba(255,255,255,.03);
+      overflow: hidden;
+      position: relative;
+    }
+    .terminal-frame::before {
+      content: "";
+      position: absolute;
+      inset: 0;
+      background: linear-gradient(90deg, transparent, rgba(66,255,137,.05), transparent);
+      transform: translateX(-100%);
+      animation: sweep 7s ease-in-out infinite;
+      pointer-events: none;
+    }
+    .topbar {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 16px;
+      padding: 15px 18px;
+      border-bottom: 1px solid var(--line);
+      background: rgba(0,0,0,.42);
+      position: relative;
+      z-index: 2;
+    }
+    .brand { display: inline-flex; align-items: center; gap: 12px; text-decoration: none; font-weight: 900; letter-spacing: -.04em; }
+    .brand-mark {
+      width: 34px;
+      height: 34px;
+      display: grid;
+      place-items: center;
+      border: 1px solid var(--line-hot);
+      border-radius: 10px;
+      color: var(--green);
+      box-shadow: inset 0 0 18px rgba(66,255,137,.12);
+    }
+    .nav { display: flex; gap: 20px; list-style: none; color: var(--muted); font-size: .86rem; font-weight: 800; }
+    .nav a { text-decoration: none; }
+    .dev-toggle {
+      border: 1px solid var(--line-hot);
+      border-radius: 999px;
+      background: rgba(66,255,137,.08);
+      color: var(--green);
+      padding: 9px 13px;
+      cursor: pointer;
+      font: 800 .78rem "Fira Code", monospace;
+    }
+    .hero { padding: 62px 0 70px; position: relative; z-index: 1; }
+    .hero-grid { display: grid; grid-template-columns: minmax(0, .92fr) minmax(390px, .78fr); gap: 28px; align-items: start; }
+    .prompt {
+      color: var(--green);
+      margin-bottom: 18px;
+      font-weight: 700;
+      min-height: 1.6em;
+    }
+    .prompt::after {
+      content: "_";
+      animation: blink .8s steps(2, start) infinite;
+    }
+    h1 {
+      font-size: clamp(3rem, 8vw, 7.8rem);
+      line-height: .86;
+      letter-spacing: -.08em;
+      font-weight: 950;
+      text-transform: uppercase;
+      text-shadow: 0 0 32px rgba(66,255,137,.12);
+    }
+    h1 span { color: var(--green); }
+    .lead { margin: 24px 0 28px; max-width: 650px; color: var(--muted); font-size: clamp(1.02rem, 2vw, 1.2rem); }
+    .cmd-cta {
+      display: inline-flex;
+      align-items: center;
+      gap: 10px;
+      min-height: 54px;
+      padding: 0 20px;
+      border: 1px solid var(--line-hot);
+      border-radius: 12px;
+      background: rgba(66,255,137,.1);
+      color: var(--ink);
+      text-decoration: none;
+      font-weight: 900;
+      box-shadow: 0 0 26px rgba(66,255,137,.12);
+      transition: transform .2s ease, box-shadow .2s ease;
+    }
+    .cmd-cta:hover { transform: translateY(-3px); box-shadow: 0 0 42px rgba(66,255,137,.24); }
+    .cmd-cta span { color: var(--green); }
+    .terminal-window {
+      border: 1px solid var(--line);
+      border-radius: 18px;
+      background: var(--panel);
+      box-shadow: var(--shadow);
+      overflow: hidden;
+    }
+    .window-head {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding: 12px 14px;
+      border-bottom: 1px solid var(--line);
+      color: var(--muted);
+      font-size: .78rem;
+      font-weight: 800;
+    }
+    .dots { display: flex; gap: 7px; }
+    .dots span { width: 9px; height: 9px; border-radius: 50%; background: var(--green); }
+    .dots span:nth-child(2) { background: var(--amber); }
+    .dots span:nth-child(3) { background: var(--red); }
+    .code { padding: 18px; font-size: .9rem; color: #b9ffd2; min-height: 310px; }
+    .code p { margin-bottom: 9px; }
+    .num { color: rgba(217,255,232,.28); margin-right: 14px; }
+    .key { color: var(--cyan); }
+    .str { color: var(--amber); }
+    .services { padding: 0 0 72px; }
+    .bento { display: grid; grid-template-columns: repeat(3, 1fr); gap: 14px; }
+    .card {
+      min-height: 270px;
+      border: 1px solid var(--line);
+      border-radius: 18px;
+      background: linear-gradient(180deg, rgba(66,255,137,.08), rgba(66,255,137,.025));
+      padding: 22px;
+      position: relative;
+      overflow: hidden;
+      transition: transform .2s ease, border-color .2s ease;
+    }
+    .card:hover { transform: translateY(-8px); border-color: var(--line-hot); }
+    .card::after {
+      content: attr(data-command);
+      position: absolute;
+      left: 22px;
+      bottom: 18px;
+      color: var(--green);
+      font: 700 .78rem "Fira Code", monospace;
+      opacity: .88;
+    }
+    .card-num { color: var(--green); font-weight: 900; margin-bottom: 44px; }
+    .card h2 { font-size: 1.45rem; letter-spacing: -.04em; margin-bottom: 12px; }
+    .card p { color: var(--muted); }
+    .lab { padding-bottom: 82px; }
+    .lab-grid { display: grid; grid-template-columns: .82fr 1fr; gap: 16px; }
+    .log-panel, .form-panel {
+      border: 1px solid var(--line);
+      border-radius: 18px;
+      background: var(--panel);
+      padding: 22px;
+    }
+    .section-kicker { color: var(--green); font: 800 .8rem "Fira Code", monospace; text-transform: uppercase; letter-spacing: .12em; }
+    .section-title { margin: 10px 0 18px; font-size: clamp(2rem, 4vw, 4rem); line-height: .95; letter-spacing: -.07em; }
+    .logs { display: grid; gap: 10px; color: var(--muted); font-size: .88rem; }
+    .logs strong { color: var(--green); }
+    .terminal-form { display: grid; gap: 12px; margin-top: 18px; }
+    .terminal-form label { color: var(--green); font: 800 .78rem "Fira Code", monospace; }
+    .terminal-form input, .terminal-form textarea {
+      width: 100%;
+      border: 1px solid var(--line);
+      border-radius: 10px;
+      background: rgba(0,0,0,.35);
+      color: var(--ink);
+      padding: 13px 14px;
+      outline: none;
+      font: 500 .95rem Inter, sans-serif;
+    }
+    .terminal-form input:focus, .terminal-form textarea:focus { border-color: var(--line-hot); box-shadow: 0 0 0 3px rgba(66,255,137,.09); }
+    .terminal-form textarea { min-height: 92px; resize: vertical; }
+    .submit {
+      border: 1px solid var(--line-hot);
+      border-radius: 10px;
+      background: var(--green);
+      color: #001107;
+      padding: 14px;
+      font-weight: 950;
+      cursor: pointer;
+    }
+    .reveal { opacity: 0; transform: translateY(20px); transition: opacity .55s ease, transform .55s ease; }
+    .reveal.visible { opacity: 1; transform: translateY(0); }
+    @keyframes blink { 50% { opacity: 0; } }
+    @keyframes sweep { 50%, 100% { transform: translateX(100%); } }
+    @keyframes scan { to { background-position-y: 100px; } }
+    @media (max-width: 920px) {
+      .nav { display: none; }
+      .hero-grid, .bento, .lab-grid { grid-template-columns: 1fr; }
+      .terminal-frame { margin: 8px; border-radius: 18px; }
+    }
+    @media (prefers-reduced-motion: reduce) {
+      *, *::before, *::after { animation: none !important; transition: none !important; scroll-behavior: auto !important; }
+      .reveal { opacity: 1; transform: none; }
+    }
+  </style>
+</head>
+<body>
+  <div class="terminal-frame">
+    <header class="topbar">
+      <a class="brand" href="index.html"><span class="brand-mark mono">IB</span> IzaiasBessa.dev</a>
+      <ul class="nav mono">
+        <li><a href="#servicos">./servicos</a></li>
+        <li><a href="#lead">./captar_lead</a></li>
+        <li><a href="blog/">./blog</a></li>
+      </ul>
+      <button class="dev-toggle" type="button" id="devToggle">ativar modo_dev</button>
+    </header>
+
+    <main>
+      <section class="hero">
+        <div class="container hero-grid">
+          <div class="reveal">
+            <p class="prompt mono" id="typingPrompt"></p>
+            <h1>Sites. Sistemas. <span>Automacoes.</span></h1>
+            <p class="lead">
+              Uma proposta para posicionar seu portfolio como uma central tecnica viva: terminal,
+              logs, comandos, automacoes e CTA direto para leads que querem resolver problema real.
+            </p>
+            <a class="cmd-cta mono" href="https://wa.me/5511998110569" target="_blank" rel="noopener">
+              <span>izaias@dev:~$</span> iniciar_conversa
+            </a>
+          </div>
+
+          <aside class="terminal-window reveal">
+            <div class="window-head mono">
+              <span>cat sobre_mim.ts</span>
+              <div class="dots"><span></span><span></span><span></span></div>
+            </div>
+            <div class="code mono">
+              <p><span class="num">01</span><span class="key">const</span> developer = {</p>
+              <p><span class="num">02</span>&nbsp;&nbsp;nome: <span class="str">"Izaias Bessa"</span>,</p>
+              <p><span class="num">03</span>&nbsp;&nbsp;foco: [<span class="str">"Sites"</span>, <span class="str">"Sistemas"</span>, <span class="str">"Automacoes"</span>],</p>
+              <p><span class="num">04</span>&nbsp;&nbsp;stack: [<span class="str">"JS"</span>, <span class="str">"Vue"</span>, <span class="str">"Node"</span>, <span class="str">"PHP"</span>],</p>
+              <p><span class="num">05</span>&nbsp;&nbsp;missao: <span class="str">"converter visitas em oportunidades"</span>,</p>
+              <p><span class="num">06</span>&nbsp;&nbsp;status: <span class="str">"disponivel_para_projetos"</span></p>
+              <p><span class="num">07</span>};</p>
+              <p><span class="num">08</span></p>
+              <p><span class="num">09</span><span class="key">export</span> default developer;</p>
+            </div>
+          </aside>
+        </div>
+      </section>
+
+      <section class="services" id="servicos">
+        <div class="container bento">
+          <article class="card reveal" data-command="explorar --sites">
+            <p class="card-num mono">01</p>
+            <h2>Sites que vendem</h2>
+            <p>Landing pages e sites institucionais com SEO tecnico, copy clara e WhatsApp como caminho principal de conversao.</p>
+          </article>
+          <article class="card reveal" data-command="explorar --sistemas">
+            <p class="card-num mono">02</p>
+            <h2>Sistemas sob medida</h2>
+            <p>Dashboards, paineis e fluxos internos com visual de produto para o cliente perceber valor antes do orçamento.</p>
+          </article>
+          <article class="card reveal" data-command="explorar --automacoes">
+            <p class="card-num mono">03</p>
+            <h2>Automacoes reais</h2>
+            <p>Integrações entre formulario, WhatsApp, CRM, planilhas e APIs para reduzir trabalho manual e acelerar atendimento.</p>
+          </article>
+        </div>
+      </section>
+
+      <section class="lab" id="lead">
+        <div class="container lab-grid">
+          <div class="log-panel reveal">
+            <p class="section-kicker">terminal de conversao</p>
+            <h2 class="section-title">O lead sente que entrou em um sistema.</h2>
+            <div class="logs mono">
+              <p><strong>[OK]</strong> carregando prova tecnica...</p>
+              <p><strong>[OK]</strong> exibindo serviços de maior valor...</p>
+              <p><strong>[OK]</strong> preparando CTA segmentado...</p>
+              <p><strong>[LEAD]</strong> visitante pronto para falar sobre projeto.</p>
+            </div>
+          </div>
+          <div class="form-panel reveal">
+            <p class="section-kicker">briefing rapido</p>
+            <h2 class="section-title">Contato em formato de comando.</h2>
+            <form class="terminal-form">
+              <div>
+                <label for="name">qual_seu_nome?</label>
+                <input id="name" type="text" placeholder="Digite seu nome" />
+              </div>
+              <div>
+                <label for="project">tipo_de_projeto?</label>
+                <input id="project" type="text" placeholder="Site, sistema ou automacao" />
+              </div>
+              <div>
+                <label for="message">descreva_o_desafio</label>
+                <textarea id="message" placeholder="Conte rapidamente o que precisa resolver"></textarea>
+              </div>
+              <button class="submit mono" type="button">enviar_para_whatsapp()</button>
+            </form>
+          </div>
+        </div>
+      </section>
+    </main>
+  </div>
+
+  <script>
+    const phrases = [
+      'izaiasbessa --status online',
+      'carregando automacoes... OK',
+      'captando leads qualificados... OK',
+      'deployando solucao sob medida... OK'
+    ];
+    const promptEl = document.getElementById('typingPrompt');
+    let phraseIndex = 0;
+    let charIndex = 0;
+    let deleting = false;
+
+    function typeLoop() {
+      const phrase = phrases[phraseIndex];
+      promptEl.textContent = `> ${phrase.slice(0, charIndex)}`;
+      if (!deleting && charIndex < phrase.length) charIndex += 1;
+      else if (deleting && charIndex > 0) charIndex -= 1;
+      else if (!deleting) deleting = true;
+      else {
+        deleting = false;
+        phraseIndex = (phraseIndex + 1) % phrases.length;
+      }
+      setTimeout(typeLoop, deleting ? 35 : 58);
+    }
+    typeLoop();
+
+    document.getElementById('devToggle').addEventListener('click', () => {
+      document.body.classList.toggle('dev-mode');
+    });
+
+    const observer = new IntersectionObserver((entries) => {
+      entries.forEach((entry) => {
+        if (entry.isIntersecting) entry.target.classList.add('visible');
+      });
+    }, { threshold: 0.14 });
+    document.querySelectorAll('.reveal').forEach((el) => observer.observe(el));
+  </script>
+</body>
+</html>
