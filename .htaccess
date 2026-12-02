@@ -2,6 +2,13 @@
 <IfModule mod_rewrite.c>
   RewriteEngine On
 
+  # Blog: URL antiga consolidada no artigo canônico de 2026.
+  RewriteRule ^blog/site-profissional-quanto-custa/?$ https://www.izaiasbessa.com.br/blog/quanto-custa-site-sao-paulo-2026/ [R=301,L,NC]
+
+  # Canonicaliza URLs que expõem index.html (evita loop com THE_REQUEST).
+  RewriteCond %{THE_REQUEST} \s[^\s]*\s/+([^?\s]*/)?index\.html[\s?] [NC]
+  RewriteRule ^(.*)index\.html$ /$1 [R=301,L]
+
   # Páginas de proposta não fazem parte do site público.
   RewriteRule ^design-proposta-.*\.html$ - [G,L,NC]
 
