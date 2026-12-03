@@ -29,7 +29,7 @@
   <meta property="og:image:height" content="630" />
   <meta property="og:image:type" content="image/jpeg" />
   <meta property="og:image:alt" content="Izaias Bessa Dev, criação de sites profissionais em São Paulo" />
-  
+
   <meta name="twitter:card" content="summary_large_image" />
   <meta name="twitter:title" content="Criação de Sites em São Paulo | Izaias Bessa Dev" />
   <meta name="twitter:description"
@@ -243,7 +243,7 @@
     @keyframes gridMove{to{transform:translateY(40px)}}
     .hero-toast{display:none}
     .hero-mobile-kicker,.hero-mobile-summary,.hero-mobile-tech{display:none}
-    .floating-whatsapp.is-hidden{opacity:0;pointer-events:none}
+    .floating-whatsapp.is-hidden{opacity:1;pointer-events:auto}
     .hero-grid{display:grid;grid-template-columns:minmax(0,.94fr) minmax(420px,.86fr);gap:36px;align-items:center}
     .hero-title{margin:20px 0 18px;max-width:18ch;font-size:clamp(2.2rem,5.4vw,4.4rem);line-height:1.08;letter-spacing:-.035em;font-weight:800;text-wrap:balance}
     .gradient-text{background:linear-gradient(110deg,var(--sky) 0%,var(--blue) 30%,var(--azure) 55%,#e0f2fe 75%,var(--blue) 100%);background-size:250% 100%;filter:drop-shadow(0 0 22px rgba(56,189,248,.35));-webkit-background-clip:text;background-clip:text;color:transparent;animation:gradFlow 6s ease-in-out infinite alternate}
@@ -299,6 +299,45 @@
       .intent-row span{grid-column:1/-1;font-size:.82rem}
       .wa-intent-pill{padding:9px 6px;font-size:.88rem}
     }
+    @media(max-width:640px){
+      #hero{min-height:auto;padding:38px 0 30px}
+      #hero .hero-grid{display:grid;grid-template-columns:1fr;gap:18px}
+      #hero .hero-copy{display:flex;flex-direction:column;text-align:center}
+      #hero .hero-copy>.badge,#hero .hero-desc,#hero .hero-toast,#hero .intent-row,#hero .hero-proof-grid,#hero .hero-actions .btn-soft{display:none!important}
+      #hero .hero-mobile-kicker,#hero .hero-mobile-summary{display:block}
+      #hero .hero-mobile-kicker{order:-2;margin:0 0 11px;color:var(--cyan,#56e4ff);font:700 .67rem/1.2 "Fira Code",monospace;letter-spacing:.13em;text-transform:uppercase}
+      #hero .hero-title{order:-1;max-width:12ch;margin:0 auto 13px;font-size:clamp(2.1rem,10.5vw,2.85rem);line-height:1.01;letter-spacing:-.052em}
+      #hero .hero-mobile-summary{max-width:31ch;margin:0 auto;color:var(--soft);font-size:.94rem;line-height:1.5;text-wrap:balance}
+      #hero .hero-actions{display:flex;margin:18px 0 0;justify-content:center}
+      #hero .hero-actions .btn-wa{width:min(100%,330px);min-height:54px;padding:0 14px;font-size:.93rem;animation:none}
+      #hero .hero-mobile-tech{position:relative;display:grid;place-items:center;width:min(68vw,260px);aspect-ratio:1;margin:0 auto;overflow:hidden;border:1px solid rgba(86,228,255,.24);border-radius:50%;background:radial-gradient(circle,rgba(50,90,210,.3),rgba(5,6,11,.54) 42%,rgba(5,6,11,.94) 72%);box-shadow:inset 0 0 48px rgba(86,228,255,.08),0 22px 60px rgba(0,0,0,.42);isolation:isolate}
+      #hero .hero-mobile-tech::before{content:"";position:absolute;inset:9%;border-radius:50%;background-image:linear-gradient(rgba(86,228,255,.1) 1px,transparent 1px),linear-gradient(90deg,rgba(86,228,255,.1) 1px,transparent 1px);background-size:17px 17px;mask-image:radial-gradient(circle,#000 15%,transparent 72%);animation:techGrid 7s linear infinite;z-index:-2}
+      #hero .hero-mobile-tech::after{content:"";position:absolute;inset:23%;border:1px solid rgba(166,108,255,.35);border-radius:32% 68% 63% 37%/38% 32% 68% 62%;box-shadow:0 0 30px rgba(166,108,255,.24);animation:techMorph 6s ease-in-out infinite alternate;z-index:-1}
+      #hero .tech-orbit{position:absolute;border:1px solid rgba(86,228,255,.34);border-radius:50%;will-change:transform}
+      #hero .tech-orbit-outer{inset:10%;animation:techSpin 11s linear infinite}
+      #hero .tech-orbit-inner{inset:27%;border-style:dashed;animation:techSpinReverse 7s linear infinite}
+      #hero .tech-orbit>i{position:absolute;width:7px;height:7px;border-radius:50%;background:#b9f7ff;box-shadow:0 0 0 4px rgba(86,228,255,.1),0 0 17px #56e4ff}
+      #hero .tech-orbit-outer>i:nth-child(1){top:-4px;left:50%}#hero .tech-orbit-outer>i:nth-child(2){right:8%;bottom:20%}#hero .tech-orbit-outer>i:nth-child(3){left:5%;bottom:28%;background:#61f6a4;box-shadow:0 0 0 4px rgba(97,246,164,.1),0 0 17px #61f6a4}
+      #hero .tech-orbit-inner>i:nth-child(1){top:10%;right:8%;width:5px;height:5px}#hero .tech-orbit-inner>i:nth-child(2){bottom:-3px;left:47%;width:5px;height:5px}
+      #hero .tech-core{position:relative;display:grid;place-items:center;width:76px;aspect-ratio:1;border:1px solid rgba(185,247,255,.5);border-radius:22px;background:linear-gradient(145deg,rgba(86,228,255,.2),rgba(92,63,220,.42));box-shadow:inset 0 0 25px rgba(255,255,255,.07),0 0 42px rgba(86,228,255,.34);transform:rotate(45deg);animation:techCore 3.8s ease-in-out infinite}
+      #hero .tech-core>span{font-size:1.2rem;font-weight:900;letter-spacing:-.08em;color:#fff;text-shadow:0 0 17px #56e4ff;transform:rotate(-45deg)}
+      #hero .tech-core>b{position:absolute;inset:-11px;border:1px solid rgba(86,228,255,.38);border-radius:29px;animation:techPulse 2.5s ease-out infinite}
+      #hero .tech-scan{position:absolute;left:17%;right:17%;height:1px;background:linear-gradient(90deg,transparent,#b9f7ff,transparent);box-shadow:0 0 15px #56e4ff;animation:techScan 3.5s ease-in-out infinite}
+      #hero .tech-packet{position:absolute;width:5px;height:5px;border-radius:1px;background:#fff;box-shadow:0 0 11px #56e4ff;animation:techPacket 2.8s ease-in-out infinite}
+      #hero .packet-one{top:21%;left:27%}#hero .packet-two{right:23%;bottom:25%;animation-delay:-.9s}#hero .packet-three{left:20%;bottom:35%;animation-delay:-1.8s}
+      #hero .tech-status{position:absolute;bottom:11%;display:flex;align-items:center;gap:7px;padding:6px 10px;border:1px solid rgba(148,163,184,.2);border-radius:999px;background:rgba(5,6,11,.78);color:#d6dded;font:600 .58rem/1 "Fira Code",monospace;letter-spacing:.08em;text-transform:uppercase;backdrop-filter:blur(8px)}
+      #hero .tech-status>i{width:6px;height:6px;border-radius:50%;background:#61f6a4;box-shadow:0 0 10px #61f6a4;animation:pulseDot 1.8s ease-out infinite}
+      #hero::before{top:18%;left:50%;width:125vw;transform:translateX(-50%);opacity:.72;animation:none}
+      #hero::after{opacity:.42;background-size:28px 28px}
+    }
+    @keyframes techSpin{to{transform:rotate(360deg)}}
+    @keyframes techSpinReverse{to{transform:rotate(-360deg)}}
+    @keyframes techGrid{to{transform:rotate(10deg) scale(1.05)}}
+    @keyframes techMorph{to{border-radius:66% 34% 31% 69%/53% 68% 32% 47%;transform:rotate(25deg) scale(1.08)}}
+    @keyframes techCore{0%,100%{transform:rotate(45deg) translate(0,0)}50%{transform:rotate(45deg) translate(-4px,-4px)}}
+    @keyframes techPulse{0%{opacity:.8;transform:scale(.82)}75%,100%{opacity:0;transform:scale(1.36)}}
+    @keyframes techScan{0%,100%{top:22%;opacity:0}16%{opacity:1}52%{top:71%;opacity:.78}82%{opacity:0}}
+    @keyframes techPacket{0%,100%{opacity:.15;transform:translate(0,0) scale(.7)}50%{opacity:1;transform:translate(11px,-13px) scale(1.2)}}
     @media(prefers-reduced-motion:reduce){
       *,*::before,*::after{animation:none!important}
     }
@@ -354,11 +393,13 @@
       <div class="container hero-grid">
         <div class="hero-copy">
           <div class="badge"><span class="badge-dot"></span> Criação de sites em São Paulo e atendimento remoto</div>
+          <p class="hero-mobile-kicker" aria-hidden="true">Web • Sistemas • Automação</p>
           <h1 class="hero-title">Criação de sites profissionais em São Paulo <span class="gradient-text">para transformar visitas em clientes.</span></h1>
           <p class="hero-desc">
             A Izaias Bessa Dev cria sites rápidos para pequenos negócios, profissionais liberais e empresas, com SEO técnico e um caminho claro até o WhatsApp. Também desenvolvo sistemas web e automações sob medida.
             <strong>Você fala direto com quem desenvolve e recebe escopo, prazo e valor por escrito.</strong>
           </p>
+          <p class="hero-mobile-summary">Sites rápidos, sistemas sob medida e automações que geram contato.</p>
           <div class="hero-toast" aria-hidden="true">
             <span class="hero-toast-icon"><svg viewBox="0 0 32 32" fill="currentColor"><path d="M16 3C8.82 3 3 8.82 3 16c0 2.3.6 4.47 1.66 6.35L3 29l6.82-1.63A13 13 0 1 0 16 3z"/></svg></span>
             <span class="hero-toast-body">
@@ -381,6 +422,14 @@
             <div class="proof-card"><strong>25+</strong><span>Projetos entregues</span></div>
             <div class="proof-card"><strong>97–100</strong><span>PageSpeed real em cases</span></div>
           </div>
+        </div>
+        <div class="hero-mobile-tech" aria-hidden="true">
+          <div class="tech-orbit tech-orbit-outer"><i></i><i></i><i></i></div>
+          <div class="tech-orbit tech-orbit-inner"><i></i><i></i></div>
+          <div class="tech-core"><span>IB</span><b></b></div>
+          <div class="tech-scan"></div>
+          <i class="tech-packet packet-one"></i><i class="tech-packet packet-two"></i><i class="tech-packet packet-three"></i>
+          <div class="tech-status"><i></i> sistema online</div>
         </div>
       </div>
     </section>
@@ -1016,7 +1065,7 @@
 
   <button class="scroll-top" id="scrollTop" aria-label="Voltar ao topo" data-section="floating" data-button="Voltar ao Topo">↑</button>
 
-  <div class="floating-whatsapp is-hidden" id="floatingWa">
+  <div class="floating-whatsapp" id="floatingWa">
     <div class="floating-whatsapp-menu" id="floatingWaMenu" hidden>
       <p class="floating-whatsapp-menu-title">Falar sobre:</p>
       <a href="https://wa.me/5511998110569" target="_blank" rel="noopener" data-wa-intent="site" data-section="floating" data-button="WhatsApp Flutuante Site">Site profissional</a>

@@ -44,21 +44,7 @@
   const floatingWa = document.getElementById('floatingWa');
   const floatingToggle = document.getElementById('floatingWaToggle');
   const floatingMenu = document.getElementById('floatingWaMenu');
-  const heroCta = document.querySelector('#hero .hero-actions');
-  if (floatingWa && floatingWa.classList.contains('is-hidden')) {
-    if (heroCta && 'IntersectionObserver' in window) {
-      new IntersectionObserver(function (entries) {
-        const heroVisible = entries[0].isIntersecting;
-        floatingWa.classList.toggle('is-hidden', heroVisible);
-        if (heroVisible && floatingMenu) {
-          floatingMenu.hidden = true;
-          if (floatingToggle) floatingToggle.setAttribute('aria-expanded', 'false');
-        }
-      }).observe(heroCta);
-    } else {
-      floatingWa.classList.remove('is-hidden');
-    }
-  }
+  if (floatingWa) floatingWa.classList.remove('is-hidden');
   if (floatingToggle && floatingMenu) {
     floatingToggle.addEventListener('click', function (e) {
       e.stopPropagation();
