@@ -329,8 +329,9 @@ footer { padding: 55px 0 28px; border-top: 1px solid var(--line); color: var(--m
 .js .reveal { opacity: 0; transform: translateY(34px); transition: opacity .75s cubic-bezier(.2,.7,.2,1), transform .75s cubic-bezier(.2,.7,.2,1); }
 .js .reveal.visible { opacity: 1; transform: none; }
 .card-spotlight::after { content: ""; position: absolute; inset: 0; z-index: -1; pointer-events: none; background: radial-gradient(280px circle at var(--spot-x) var(--spot-y), rgba(86,228,255,.12), transparent 70%); }
-.scroll-top { right: 28px; bottom: 91px; border-color: var(--line); background: rgba(8,10,18,.85); backdrop-filter: blur(10px); }
-.floating-whatsapp { right: 22px; bottom: 21px; }
+/* Alinhamento visual medido: o wrapper do WhatsApp precisa 8px mais à direita. */
+.scroll-top { right: 20px!important; bottom: 91px; border-color: var(--line); background: rgba(8,10,18,.85); backdrop-filter: blur(10px); }
+.floating-whatsapp:not(.is-spring-ready) { right: 25px!important; bottom: 21px; }
 .floating-whatsapp-menu { border-color: var(--line); background: rgba(5,6,11,.97); }
 .floating-whatsapp-btn { background: #25d366; color: #06140c; }
 
@@ -541,8 +542,8 @@ footer { padding: 55px 0 28px; border-top: 1px solid var(--line); color: var(--m
 
   .hero-visual { display: none; }
   .trust-strip { margin-top: 0; transform: none; }
-  .floating-whatsapp { right: 10px; bottom: 10px; }
-  .scroll-top { right: 16px; }
+  /* Mobile é fixo; a regra final de home-saas controla posição e visibilidade. */
+  .scroll-top { right: 24px!important; }
 }
 
 @media (max-width: 420px) {
@@ -1230,3 +1231,18 @@ section { padding-block: var(--section-space); }
 }
 
 #about .timeline { border-top: 0; }
+
+/* Narrativa de scroll do processo e entrada cinematográfica dos projetos. */
+@media (min-width: 981px) and (prefers-reduced-motion: no-preference) {
+  #processo { min-height: 125vh; }
+  #processo .process-journey.is-scroll-story { position: sticky; top: 112px; }
+  .process-journey.is-scroll-story .process-journey-progress { stroke-dasharray: 1; stroke-dashoffset: 1; }
+  .process-journey.is-scroll-story .process-journey-node,
+  .process-journey.is-scroll-story .process-journey-list li { opacity: .35; transition: opacity .3s ease, filter .3s ease; }
+  .process-journey.is-scroll-story .process-journey-node.is-current,
+  .process-journey.is-scroll-story .process-journey-list li.is-current { opacity: 1; filter: drop-shadow(0 0 13px rgba(86,228,255,.55)); }
+  #projects .case-card.visible:nth-child(odd) { animation: projectRevealLeft .85s cubic-bezier(.2,.75,.2,1) both; }
+  #projects .case-card.visible:nth-child(even) { animation: projectRevealRight .85s cubic-bezier(.2,.75,.2,1) both; }
+}
+@keyframes projectRevealLeft { from { opacity:0; transform:translate3d(-44px,34px,0) rotateY(5deg); } to { opacity:1; transform:translate3d(0,0,0) rotateY(0); } }
+@keyframes projectRevealRight { from { opacity:0; transform:translate3d(44px,34px,0) rotateY(-5deg); } to { opacity:1; transform:translate3d(0,0,0) rotateY(0); } }

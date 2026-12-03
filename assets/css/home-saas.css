@@ -96,7 +96,7 @@
 
 section { padding: 82px 0; }
 #diagnostico, #services, #processo, #projects, #simulador,
-#testimonials, #about, #skills, #faq, #contact, #agenda {
+#instagram, #testimonials, #about, #skills, #faq, #contact, #agenda {
   content-visibility: auto;
   contain-intrinsic-size: auto 640px;
 }
@@ -842,9 +842,25 @@ footer { padding: 34px 0 48px; color: var(--muted); border-top: 1px solid var(--
   }
 }
 
+@media (max-width: 900px), (hover: none), (pointer: coarse) {
+  .floating-whatsapp {
+    display: block!important;
+    position: fixed!important;
+    top: auto!important;
+    left: auto!important;
+    right: 18px!important;
+    bottom: max(18px, env(safe-area-inset-bottom))!important;
+    transform: none!important;
+    opacity: 1!important;
+    visibility: visible!important;
+    pointer-events: auto!important;
+    z-index: 150!important;
+  }
+  .floating-whatsapp-btn { display: grid!important; }
+}
+
 @media (max-width: 560px) {
   .container { width: min(100% - 28px, 1200px); }
-  .floating-whatsapp { right: 14px; bottom: 14px; }
   .lab-head { flex-wrap: wrap; }
 }
 
@@ -878,3 +894,19 @@ footer { padding: 34px 0 48px; color: var(--muted); border-top: 1px solid var(--
 .nav-featured { color: var(--cyan, #56e4ff) !important; }
 .tag.tag-own { color: var(--cyan, #56e4ff); border-color: rgba(86,228,255,.45); background: rgba(86,228,255,.08); }
 #defendadev { border-color: rgba(86,228,255,.35); box-shadow: 0 0 0 1px rgba(86,228,255,.08), 0 24px 70px rgba(14,165,233,.10); }
+
+/* O próprio botão global sai do canto e segue o cursor nas zonas marcadas. */
+@media (hover:hover) and (pointer:fine) and (min-width:901px) {
+  .floating-whatsapp.is-spring-ready {
+    right: auto!important;
+    bottom: auto!important;
+    top: 0;
+    left: 0;
+    will-change: transform;
+    transition: none;
+  }
+  .floating-whatsapp.is-spring-ready .floating-whatsapp-menu { bottom: 64px; }
+  .floating-whatsapp.is-following .floating-whatsapp-btn {
+    box-shadow: 0 18px 48px rgba(37,211,102,.46), 0 0 0 8px rgba(37,211,102,.08);
+  }
+}

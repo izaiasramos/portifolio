@@ -1,0 +1,54 @@
+#instagram{overflow:hidden;background:radial-gradient(circle at 50% 52%,rgba(166,108,255,.13),transparent 44%)}
+.instagram-shell{position:relative;min-height:0;padding:16px 0 8px;outline:none;perspective:1500px;touch-action:pan-y;user-select:none;cursor:grab}
+.instagram-shell.is-dragging{cursor:grabbing}
+.instagram-stage{position:relative;height:500px;display:grid;place-items:center;overflow:visible;transform-style:preserve-3d}
+.instagram-stage::before{content:"";position:absolute;width:min(74vw,820px);height:210px;left:50%;bottom:15px;transform:translateX(-50%) rotateX(68deg);border-radius:50%;background:radial-gradient(ellipse,rgba(86,228,255,.16),rgba(166,108,255,.08) 42%,transparent 72%);filter:blur(12px);pointer-events:none}
+.instagram-ring{--rotation:0deg;--radius:min(39vw,455px);position:relative;width:340px;height:425px;transform-style:preserve-3d;transform:translateZ(calc(var(--radius)*-1)) rotateX(-4deg) rotateY(var(--rotation));}
+.instagram-card{--focus:0;position:absolute;inset:0;display:block;overflow:hidden;border:1px solid rgba(197,209,255,calc(.15 + var(--focus)*.48));border-radius:28px;color:#fff;background:#0d101d;box-shadow:0 calc(22px + var(--focus)*18px) calc(55px + var(--focus)*42px) rgba(0,0,0,calc(.35 + var(--focus)*.22)),0 0 calc(var(--focus)*38px) rgba(86,228,255,.26);text-decoration:none;transform:rotateY(calc(var(--i)*60deg)) translateZ(var(--radius)) scale(calc(.78 + var(--focus)*.22));backface-visibility:hidden;opacity:calc(.4 + var(--focus)*.6);filter:saturate(calc(.62 + var(--focus)*.42)) brightness(calc(.68 + var(--focus)*.32));transition:opacity .4s ease,filter .4s ease,border-color .4s ease,box-shadow .4s ease;cursor:pointer}
+.instagram-card.is-active{--focus:1;filter:none}
+.instagram-card.is-near{--focus:.32}
+.instagram-hint{display:flex;align-items:center;justify-content:center;gap:9px;margin:-4px 0 12px;color:var(--muted);font:600 .68rem/1 "Fira Code",monospace;text-transform:uppercase;letter-spacing:.08em}
+.instagram-hint::before,.instagram-hint::after{content:"";width:34px;height:1px;background:var(--line-strong)}
+.instagram-controls{position:relative;z-index:4;display:flex;align-items:center;justify-content:center;gap:18px;margin-top:28px}
+.instagram-controls button{width:48px;height:48px;border:1px solid var(--line);border-radius:50%;color:var(--ink);background:rgba(255,255,255,.045);cursor:pointer;font-size:1.25rem;transition:transform .2s,border-color .2s,background .2s}
+.instagram-controls button:hover,.instagram-controls button:focus-visible{transform:scale(1.08);border-color:var(--cyan);background:rgba(86,228,255,.1)}
+.instagram-controls p{min-width:62px;text-align:center;color:var(--soft);font:600 .78rem/1 "Fira Code",monospace}
+.instagram-cta{display:flex;justify-content:center;margin-top:22px}
+.js #instagram:not(.is-carousel-ready) .instagram-card{opacity:0;transform:rotateY(calc(var(--i)*60deg)) translateZ(calc(var(--radius)*.45)) scale(.55)}
+#instagram.is-carousel-ready .instagram-card{transition:transform .9s cubic-bezier(.16,1,.3,1),opacity .55s ease,filter .4s ease,border-color .4s ease,box-shadow .4s ease}
+@media(max-width:1180px) and (min-width:981px){.instagram-ring{--radius:360px;width:296px;height:370px}.instagram-stage{height:440px}}
+@media(max-width:980px){.instagram-shell{min-height:0;padding-top:8px;perspective:none;touch-action:auto;cursor:auto}.instagram-hint{display:none}.instagram-stage{height:auto;display:block;overflow:hidden}.instagram-stage::before{display:none}.instagram-ring{--rotation:0deg!important;--radius:0px;position:static;width:auto;height:auto;padding:8px 14px 22px;display:flex;gap:14px;overflow-x:auto;transform:none!important;scroll-snap-type:x mandatory;scrollbar-width:none}.instagram-ring::-webkit-scrollbar{display:none}.instagram-card,.js #instagram:not(.is-carousel-ready) .instagram-card{--focus:1;position:relative;inset:auto;min-width:min(76vw,320px);height:auto;aspect-ratio:4/5;transform:none!important;scroll-snap-align:center;backface-visibility:visible;opacity:1;filter:none}.instagram-controls{display:none}}
+@media(max-width:560px){.instagram-card,.js #instagram:not(.is-carousel-ready) .instagram-card{min-width:78vw;height:auto}.instagram-cta .btn{width:100%}}
+@media(prefers-reduced-motion:reduce){.instagram-ring{transform:none}.instagram-card{transition:none!important}.instagram-card .ig-art{transition:none}}
+
+/* Card art (HTML recreation of each post) */
+.instagram-card{container-type:inline-size;background:radial-gradient(120% 70% at 100% 0,rgba(40,90,160,.35),transparent 55%),#070a12}
+.ig-art{position:absolute;inset:0;display:flex;flex-direction:column;padding:11cqw 8cqw 8cqw;font-family:Inter,system-ui,sans-serif;pointer-events:none;transition:transform .7s cubic-bezier(.2,.75,.2,1)}
+.ig-art em{font-style:normal;color:#7cd3ff}
+.ig-badge{position:absolute;top:4.5cqw;right:4.5cqw;padding:1.6cqw 3.2cqw;border:1px solid rgba(255,255,255,.14);border-radius:99px;background:rgba(255,255,255,.06);color:#cfd8ea;font:700 3.2cqw/1 "Fira Code",monospace;letter-spacing:.08em;text-transform:uppercase}
+.ig-brand{color:#7cd3ff;font:600 4.4cqw/1 "Fira Code",monospace}
+.ig-kicker{color:#7cd3ff;font:700 3.6cqw/1.2 "Fira Code",monospace;letter-spacing:.06em;text-transform:uppercase}
+.ig-title{color:#f7f9fc;font-weight:800;font-size:10.5cqw;line-height:1.02;letter-spacing:-.03em}
+.ig-heavy{font-size:11.5cqw;letter-spacing:-.05em}
+.ig-sub{margin-top:5cqw;color:#c3cbdb;font-size:4.6cqw;line-height:1.35}
+.ig-foot{margin-top:auto;display:flex;align-items:center;justify-content:space-between;color:#8d97ab;font-size:4.2cqw}
+.ig-dots{display:flex;gap:1.4cqw}.ig-dots i{width:4.6cqw;height:.9cqw;border-radius:2px;background:#36404f}.ig-dots i.on{background:#7cd3ff}
+.ig-progress{width:34cqw;height:.9cqw;border-radius:2px;background:linear-gradient(90deg,#7cd3ff 8%,#36404f 8%)}
+.ig-timer{position:relative;display:grid;place-items:center;width:17cqw;height:17cqw;border:1cqw solid #3a4558;border-radius:50%;color:#fff;font-weight:800;font-size:5.4cqw}
+.ig-timer::before{content:"";position:absolute;top:-3.4cqw;width:4cqw;height:1.6cqw;background:#7cd3ff}
+.ig-timer-on{border-color:#7cd3ff}
+.ig-reel .ig-timer{align-self:center;margin:4cqw 0 auto}
+.ig-reel .ig-title{margin-bottom:auto}
+.ig-price .ig-title{margin-top:auto}
+.ig-price .ig-sub{margin-bottom:6cqw}
+.ig-check .ig-timer{position:absolute;top:22cqw;right:8cqw}
+.ig-check .ig-kicker{margin:auto 0 3cqw}
+.ig-check .ig-title{font-size:10cqw}
+.ig-check .ig-sub{font-size:4.2cqw;margin-bottom:2cqw}
+.ig-blog{background:linear-gradient(rgba(255,255,255,.03) 1px,transparent 1px) 0 0/9cqw 9cqw,linear-gradient(90deg,rgba(255,255,255,.03) 1px,transparent 1px) 0 0/9cqw 9cqw,#080b14}
+.ig-blog .ig-art{inset:5cqw;padding:8cqw 6cqw 6cqw;border:1px solid #61f6a4;border-radius:7cqw;background:#0c111c}
+.ig-blog .ig-brand{color:#61f6a4;font:800 4cqw/1 Inter,sans-serif;letter-spacing:.04em;text-transform:uppercase}
+.ig-blog .ig-kicker{margin:4cqw 0 7cqw;color:#9aa5b8;font:800 3.4cqw/1 Inter,sans-serif;letter-spacing:.04em}
+.ig-blog .ig-title{font-size:8.6cqw;line-height:1.12;letter-spacing:-.01em}
+.ig-cta{margin-top:auto;padding:3.4cqw 4cqw;border-radius:99px;background:#61f6a4;color:#05110a;font-weight:800;font-size:3.6cqw;letter-spacing:.03em;text-transform:uppercase}
+.ig-url{margin-top:5cqw;color:#8d97ab;font-size:3.6cqw}
