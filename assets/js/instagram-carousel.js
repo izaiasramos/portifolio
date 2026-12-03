@@ -71,10 +71,32 @@
     startAnimation();
   }
 
+  function scrollToCard(index) {
+    const card = cards[modulo(index, cards.length)];
+    ring.scrollTo({ left: card.offsetLeft - (ring.clientWidth - card.offsetWidth) / 2, behavior: reducedMotion.matches ? 'auto' : 'smooth' });
+  }
+
   function moveBy(direction) {
-    if (!desktop.matches) return;
+    if (!desktop.matches) { scrollToCard(current + direction); return; }
     focusIndex(current + direction, true);
   }
+
+  // Mobile: native scroll-snap; derive current card from scroll position.
+  let scrollTimer = 0;
+  ring.addEventListener('scroll', function () {
+    if (desktop.matches) return;
+    clearTimeout(scrollTimer);
+    scrollTimer = window.setTimeout(function () {
+      const center = ring.scrollLeft + ring.clientWidth / 2;
+      let best = 0; let bestDistance = Infinity;
+      cards.forEach(function (card, index) {
+        const distance = Math.abs(card.offsetLeft + card.offsetWidth / 2 - center);
+        if (distance < bestDistance) { bestDistance = distance; best = index; }
+      });
+      targetRotation = -best * step;
+      syncCards(false);
+    }, 80);
+  }, { passive: true });
 
   previous?.addEventListener('click', function () { moveBy(-1); });
   next?.addEventListener('click', function () { moveBy(1); });
@@ -142,9 +164,7 @@
   function autoplayTick() {
     if (paused || dragging || !visible || document.hidden) return;
     if (desktop.matches) { focusIndex(current + 1, false); return; }
-    const width = cards[0].offsetWidth + 14;
-    const atEnd = ring.scrollLeft + ring.clientWidth >= ring.scrollWidth - 4;
-    ring.scrollTo({ left: atEnd ? 0 : ring.scrollLeft + width, behavior: 'smooth' });
+    scrollToCard(current + 1);
   }
   function startAutoplay() {
     if (reducedMotion.matches || autoplayTimer) return;
@@ -153,9 +173,10 @@
   function restartAutoplay() { if (autoplayTimer) { clearInterval(autoplayTimer); autoplayTimer = 0; } startAutoplay(); }
   shell.addEventListener('pointerenter', function (event) { if (event.pointerType === 'mouse') paused = true; });
   shell.addEventListener('pointerleave', function () { paused = false; restartAutoplay(); });
-  shell.addEventListener('focusin', function () { paused = true; });
+  shell.addEventListener('focusin', function (event) { if (event.target.matches(':focus-visible')) paused = true; });
   shell.addEventListener('focusout', function () { paused = false; restartAutoplay(); });
-  ring.addEventListener('touchstart', restartAutoplay, { passive: true });
+  ring.addEventListener('touchstart', function () { paused = true; }, { passive: true });
+  ring.addEventListener('touchend', function () { paused = false; restartAutoplay(); }, { passive: true });
   [previous, next].forEach(function (button) { button?.addEventListener('click', restartAutoplay); });
   const visibilityObserver = 'IntersectionObserver' in window ? new IntersectionObserver(function (entries) {
     visible = entries[0].isIntersecting;
