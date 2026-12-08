@@ -8,6 +8,8 @@
 /** @var string $modifiedIso */
 /** @var string $displayDate */
 /** @var string $trackingPrefix */
+/** @var bool $hasEmbed */
+/** @var string $embedVersion */
 $e = static fn(mixed $value): string => htmlspecialchars((string)$value, ENT_QUOTES | ENT_SUBSTITUTE, 'UTF-8');
 $json = static fn(array $value): string => json_encode($value, JSON_UNESCAPED_UNICODE | JSON_UNESCAPED_SLASHES | JSON_PRETTY_PRINT | JSON_THROW_ON_ERROR);
 $articleSchema = ['@context'=>'https://schema.org','@type'=>'BlogPosting','headline'=>$post['title'],'description'=>$post['meta_description'],'url'=>$canonical,'datePublished'=>$publishedIso,'dateModified'=>$modifiedIso,'inLanguage'=>'pt-BR','author'=>['@type'=>'Person','name'=>$post['author_name'],'url'=>$site['author_url']],'publisher'=>['@type'=>'Person','name'=>$site['author_name'],'url'=>$site['author_url']],'mainEntityOfPage'=>['@type'=>'WebPage','@id'=>$canonical],'image'=>$post['og_image']];
@@ -48,6 +50,9 @@ $articleSchema = ['@context'=>'https://schema.org','@type'=>'BlogPosting','headl
   <noscript><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&amp;family=Fira+Code:wght@400;500&amp;display=swap" /></noscript>
   <link rel="stylesheet" href="../../assets/css/main.css" />
   <link rel="stylesheet" href="../blog.css" />
+<?php if (!empty($hasEmbed)): ?>
+  <link rel="stylesheet" href="../../assets/css/instagram-embed.css?v=<?= $e($embedVersion) ?>" />
+<?php endif; ?>
 </head>
 <body>
 <nav><div class="container nav-inner"><a href="../../" class="nav-logo">izaias<span>.dev</span></a><ul class="nav-links"><li><a href="../" data-section="<?= $e($trackingPrefix) ?>-nav" data-button="Voltar Blog">← Blog</a></li><li><a href="../../#services" data-section="<?= $e($trackingPrefix) ?>-nav" data-button="Servicos">Serviços</a></li><li><a href="https://wa.me/<?= $e($site['whatsapp_number']) ?>" target="_blank" rel="noopener" data-wa-intent="<?= $e($post['wa_intent_nav']) ?>" class="nav-cta" data-section="<?= $e($trackingPrefix) ?>-nav" data-button="WhatsApp Topo">WhatsApp</a></li></ul></div></nav>
@@ -62,5 +67,8 @@ $articleSchema = ['@context'=>'https://schema.org','@type'=>'BlogPosting','headl
 <script>(function(w,d,s,l,i){w[l]=w[l]||[];w[l].push({'gtm.start':new Date().getTime(),event:'gtm.js'});var f=d.getElementsByTagName(s)[0],j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src='https://www.googletagmanager.com/gtm.js?id='+i+dl;f.parentNode.insertBefore(j,f)})(window,document,'script','dataLayer','<?= $e($site['gtm_id']) ?>');</script>
 <noscript><iframe src="https://www.googletagmanager.com/ns.html?id=<?= $e($site['gtm_id']) ?>" height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
 <script src="../../assets/js/main.js" defer></script>
+<?php if (!empty($hasEmbed)): ?>
+<script src="../../assets/js/instagram-embed.js?v=<?= $e($embedVersion) ?>" defer></script>
+<?php endif; ?>
 </body>
 </html>

@@ -20,6 +20,15 @@ $assert(str_contains($html,'data-section="post-post-de-validacao-cta-final"'),'T
 $assert(str_contains($html,'data-pdf-type="checklist"'),'Lead magnet ausente.');
 $assert(str_contains($html,'<script src="../../assets/js/main.js" defer>'),'main.js defer ausente.');
 $dom=new DOMDocument();libxml_use_internal_errors(true);$assert($dom->loadHTML($html),'HTML gerado inválido.');libxml_clear_errors();
+$embedFixture=array_merge($fixture,['slug'=>'dominio-hospedagem-guia-pme','content_html'=>'<p>Intro.</p><h2>A regra de ouro: o domínio fica no seu CPF ou CNPJ</h2><p>Primeiro parágrafo.</p><p>Segundo.</p><h2>Hospedagem</h2><p>Fim.</p>']);
+$embedHtml=(new Generator())->renderPost($embedFixture);
+$assert(str_contains($embedHtml,'data-ig-embed="reel-teste-10s"'),'Embed do Instagram não foi inserido.');
+$assert(str_contains($embedHtml,'data-ig-permalink="https://www.instagram.com/reel/DgYQseQxnMu/"'),'Permalink do embed deve ser limpo.');
+$assert(!str_contains($embedHtml,'DgYQseQxnMu/?'),'Permalink do embed não pode ter parâmetros.');
+$assert(strpos($embedHtml,'Primeiro parágrafo.</p><figure')!==false,'Embed deve entrar depois do primeiro parágrafo do H2.');
+$assert(str_contains($embedHtml,'instagram-embed.js') && str_contains($embedHtml,'instagram-embed.css'),'Assets do embed ausentes no post com embed.');
+$assert(!str_contains($embedHtml,'instagram.com/embed.js'),'embed.js do Instagram não pode carregar no HTML inicial.');
+$assert(!str_contains($html,'instagram-embed.js'),'Post sem colocação não deve carregar assets do embed.');
 $dirty='<p onclick="alert(1)">Seguro <script>alert(1)</script><a href="javascript:alert(1)">link</a></p><div class="blog-callout">Ok</div>';
 $clean=HtmlSanitizer::clean($dirty);
 $assert(!str_contains($clean,'onclick'),'Sanitizador manteve evento.');$assert(!str_contains($clean,'javascript:'),'Sanitizador manteve javascript URL.');$assert(!str_contains($clean,'<script'),'Sanitizador manteve script.');$assert(str_contains($clean,'blog-callout'),'Sanitizador removeu callout permitido.');

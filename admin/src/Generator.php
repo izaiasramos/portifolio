@@ -36,7 +36,11 @@ final class Generator
         $modifiedIso = $modified->format(DATE_ATOM);
         $displayDate = $this->formatDatePt($published);
         $trackingPrefix = 'post-' . substr($post['slug'], 0, 80);
-        return $this->template(CMS_ROOT . '/templates/post.php', compact('post', 'related', 'faq', 'site', 'canonical', 'publishedIso', 'modifiedIso', 'displayDate', 'trackingPrefix'));
+        // Posts do Instagram incorporados (fachada leve, gerada no servidor).
+        $post['content_html'] = InstagramEmbed::inject((string) $post['slug'], (string) $post['content_html'], $trackingPrefix);
+        $hasEmbed = str_contains((string) $post['content_html'], 'data-ig-embed=');
+        $embedVersion = InstagramEmbed::ASSET_VERSION;
+        return $this->template(CMS_ROOT . '/templates/post.php', compact('post', 'related', 'faq', 'site', 'canonical', 'publishedIso', 'modifiedIso', 'displayDate', 'trackingPrefix', 'hasEmbed', 'embedVersion'));
     }
 
     public function renderIndex(array $posts): string

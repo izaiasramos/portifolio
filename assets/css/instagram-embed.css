@@ -1,0 +1,77 @@
+/* Posts do Instagram incorporados (fachada leve). Carregado só onde há embed. */
+.ig-embed {
+  --ig-line: var(--line, var(--border, rgba(255, 255, 255, .14)));
+  --ig-ink: var(--ink, #f0f0f5);
+  --ig-muted: var(--muted, #9aa0b5);
+  --ig-accent: var(--cyan, var(--accent2, #5eead4));
+  --ig-panel: var(--panel-solid, var(--bg2, #111118));
+  margin: 32px auto;
+  padding: 18px;
+  max-width: 420px;
+  border: 1px solid var(--ig-line);
+  border-radius: 18px;
+  background: var(--ig-panel);
+  color: var(--ig-ink);
+  font-size: .95rem;
+  line-height: 1.55;
+}
+.ig-embed .ig-embed-intro { margin: 0 0 14px; color: var(--ig-muted); font-size: .92rem; line-height: 1.5; }
+.ig-embed-frame {
+  position: relative;
+  width: 100%;
+  max-width: 360px;
+  margin: 0 auto;
+  /* Espaço reservado: nada pula quando a fachada aparece. */
+  aspect-ratio: var(--ig-w) / var(--ig-h);
+  overflow: hidden;
+  border-radius: 14px;
+  background: #070a13;
+}
+.ig-embed-frame.is-embedded { aspect-ratio: auto; overflow: visible; min-height: 460px; background: transparent; }
+.ig-embed--reel .ig-embed-frame.is-embedded { min-height: 640px; }
+.ig-embed-play {
+  position: absolute; inset: 0; display: block; width: 100%; height: 100%;
+  padding: 0; border: 0; background: none; cursor: pointer; color: #fff;
+}
+.ig-embed-play img { display: block; width: 100%; height: 100%; object-fit: cover; }
+.ig-embed-badge {
+  position: absolute; top: 12px; right: 12px; padding: 4px 10px; border-radius: 999px;
+  background: rgba(7, 10, 19, .78); border: 1px solid rgba(255, 255, 255, .18);
+  font-size: .72rem; font-weight: 700; letter-spacing: .04em; text-transform: uppercase;
+}
+.ig-embed-cta-play {
+  position: absolute; left: 50%; bottom: 16px; transform: translateX(-50%);
+  display: inline-flex; align-items: center; gap: 8px; padding: 10px 18px; border-radius: 999px;
+  background: rgba(7, 10, 19, .86); border: 1px solid var(--ig-accent);
+  font-weight: 800; font-size: .88rem; white-space: nowrap;
+  transition: transform .2s, background .2s;
+}
+.ig-embed-play:hover .ig-embed-cta-play,
+.ig-embed-play:focus-visible .ig-embed-cta-play { transform: translateX(-50%) translateY(-2px); background: rgba(7, 10, 19, .96); }
+.ig-embed-play:focus-visible { outline: 3px solid var(--ig-accent); outline-offset: -3px; }
+.ig-embed-icon { color: var(--ig-accent); }
+.ig-embed .ig-embed-caption { margin: 12px 0 0; font-size: .86rem; color: var(--ig-muted); }
+.ig-embed-caption strong { display: block; color: var(--ig-ink); font-size: .95rem; }
+.ig-embed-caption a { color: var(--ig-accent); }
+.ig-embed-summary { margin: 12px 0 0; border-top: 1px solid var(--ig-line); padding-top: 10px; font-size: .88rem; color: var(--ig-muted); }
+.ig-embed-summary summary { cursor: pointer; font-weight: 700; color: var(--ig-ink); }
+.ig-embed .ig-embed-summary p { margin: 8px 0 0; font-size: .86rem; line-height: 1.55; color: var(--ig-muted); }
+.ig-embed-wa { margin-top: 14px; padding-top: 14px; border-top: 1px solid var(--ig-line); text-align: center; }
+.ig-embed .ig-embed-wa p { margin: 0 0 12px; color: var(--ig-ink); font-size: .95rem; line-height: 1.5; font-weight: 600; }
+.ig-embed .ig-embed-wa a.btn {
+  display: inline-flex; align-items: center; justify-content: center; width: 100%; min-height: 48px; padding: 0 18px;
+  border: 0; border-radius: 13px; color: #070812; font-weight: 800; font-size: .95rem; text-decoration: none;
+  background: linear-gradient(135deg, #56e4ff, #7c7cff 54%, #a66cff);
+}
+.ig-embed .ig-embed-wa a.btn:hover { filter: brightness(1.08); }
+.ig-embed .ig-embed-fallback { margin: 10px 0 0; font-size: .85rem; text-align: center; }
+.ig-embed blockquote.instagram-media { margin: 0 auto !important; }
+
+/* Home: seção "Dicas em vídeo" */
+.ig-embeds-home { margin-top: clamp(36px, 5vw, 64px); }
+.ig-embeds-title { margin: 0; font-size: clamp(1.5rem, 3vw, 2.1rem); line-height: 1.1; }
+.ig-embeds-sub { margin: 8px 0 0; color: var(--muted, #9aa0b5); }
+.ig-embeds-grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 22px; margin-top: 22px; align-items: start; }
+.ig-embeds-grid .ig-embed { margin: 0; max-width: none; }
+@media (max-width: 960px) { .ig-embeds-grid { grid-template-columns: 1fr; } .ig-embeds-grid .ig-embed { max-width: 420px; margin-inline: auto; } }
+@media (prefers-reduced-motion: reduce) { .ig-embed-cta-play { transition: none; } }
